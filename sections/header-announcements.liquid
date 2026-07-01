@@ -1,0 +1,113 @@
+{%- liquid
+  assign bar_bg = section.settings.bg_color | default: '#1A1A1A'
+  assign bar_text = section.settings.text_color | default: '#C9A961'
+  assign scroll_speed = section.settings.scroll_speed | default: 22
+-%}
+
+{%- style -%}
+  .announcement-bar {
+    background-color: {{ bar_bg }};
+    color: {{ bar_text }};
+    padding: 12px 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    border-bottom: 1px solid rgba(201, 169, 97, 0.18);
+  }
+
+  /* Track holds two identical copies placed back to back.
+     Animating it from 0 to -50% moves exactly one copy's width,
+     so the second copy lands perfectly where the first started —
+     a seamless loop with zero overlap, at any screen size. */
+  .announcement-track {
+    display: flex;
+    width: max-content;
+    animation: announcement-scroll {{ scroll_speed }}s linear infinite;
+  }
+
+  .announcement-text {
+    white-space: nowrap;
+    display: inline-block;
+    padding-right: 60px;
+  }
+
+  @keyframes announcement-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .announcement-bar {
+      padding: 10px 0;
+      font-size: 11px;
+      letter-spacing: 0.6px;
+    }
+
+    .announcement-text {
+      padding-right: 40px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .announcement-track {
+      animation: none;
+    }
+  }
+{%- endstyle -%}
+
+<div class="announcement-bar">
+  <div class="announcement-track">
+    <span class="announcement-text">{{ section.settings.announcement_text }}</span>
+    <span class="announcement-text" aria-hidden="true">{{ section.settings.announcement_text }}</span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "🏔️ SINGLE-ORIGIN HIMALAYAN | 30-DAY RITUAL GUARANTEE | COMPLIMENTARY WORLDWIDE SHIPPING OVER $80 | THIRD-PARTY TESTED"
+    },
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "label": "Scroll speed (seconds per loop)",
+      "info": "Lower = faster.",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "unit": "s",
+      "default": 22
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#C9A961"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar"
+    }
+  ]
+}
+{% endschema %}

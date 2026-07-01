@@ -1,0 +1,1276 @@
+{%- style -%}
+  .main-header {
+    /* START DARK LUXURY THEME — base shell now theme-editor controlled */
+    background-color: var(--header-bg-color);
+    /* END DARK LUXURY THEME — base shell now theme-editor controlled */
+    padding: 20px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* START CENTER LOGO */
+  /* START MENU FIX — all shared variables moved to :root so the mobile drawer (a sibling of <header>, not a descendant) can actually read them */
+  :root {
+    --center-logo-width-desktop: {{ section.settings.center_logo_width_desktop | default: 50 }}px;
+    --center-logo-width-mobile: {{ section.settings.center_logo_width_mobile | default: 56 }}px;
+    --center-logo-max-width: {{ section.settings.center_logo_max_width | default: 140 }}px;
+    --center-logo-offset-x: {{ section.settings.center_logo_offset_x | default: 0 }}px;
+    --center-logo-offset-x-mobile: {{ section.settings.center_logo_offset_x_mobile | default: 0 }}px;
+    --center-logo-offset-y: {{ section.settings.center_logo_offset_y | default: 0 }}px;
+    --center-logo-z: {{ section.settings.center_logo_z_index | default: 5 }};
+
+    /* START PREMIUM HEADER — nav & spacing variables */
+    --nav-font-size: {{ section.settings.nav_font_size | default: 11 }}px;
+    --nav-font-weight: {{ section.settings.nav_font_weight | default: '600' }};
+    --nav-letter-spacing: {{ section.settings.nav_letter_spacing | default: 1.2 }}px;
+    --nav-item-spacing: {{ section.settings.nav_item_spacing | default: 44 }}px;
+    --nav-hover-color: {{ section.settings.nav_hover_color | default: '#C9A961' }};
+    --nav-active-color: {{ section.settings.nav_active_color | default: '#C9A961' }};
+    --header-padding-y: {{ section.settings.header_padding_y | default: 6 }}px;
+    --header-padding-y-mobile: {{ section.settings.header_padding_y_mobile | default: 4 }}px;
+    --header-height: {{ section.settings.header_height | default: 30 }}px;
+    --header-height-mobile: {{ section.settings.header_height_mobile | default: 26 }}px;
+    /* END PREMIUM HEADER — nav & spacing variables */
+
+    /* START DARK LUXURY THEME — black background, gold text/icons everywhere */
+    --header-bg-color: {{ section.settings.bg_color | default: '#000000' }};
+    --header-text-color: {{ section.settings.text_color | default: '#C9A961' }};
+    --header-border-color: {{ section.settings.border_color | default: '#2A2620' }};
+    /* END DARK LUXURY THEME */
+
+    /* START ACCOUNT POPUP — animation speed, theme-editor controlled */
+    --popup-anim-speed: {{ settings.animation_speed | default: 300 }}ms;
+    /* END ACCOUNT POPUP */
+  }
+  /* END MENU FIX */
+
+  .main-header {
+    /* START SMALLER HEADER */
+    min-height: var(--header-height);
+    /* END SMALLER HEADER */
+  }
+
+  .header-center-logo-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    position: relative;
+    z-index: var(--center-logo-z);
+  }
+
+  .header-center-logo-image {
+    display: block;
+    width: var(--center-logo-width-desktop);
+    max-width: var(--center-logo-max-width);
+    height: auto;
+    transform: translate(var(--center-logo-offset-x), var(--center-logo-offset-y));
+  }
+
+  @media (max-width: 768px) {
+    .header-center-logo-image {
+      width: var(--center-logo-width-mobile);
+      transform: translate(var(--center-logo-offset-x-mobile), var(--center-logo-offset-y));
+    }
+  }
+  /* END CENTER LOGO */
+
+  /* START PREMIUM HEADER — shell/spacing */
+  /* START SMALLER HEADER — tighter horizontal padding too */
+  .main-header {
+    padding: var(--header-padding-y) 24px;
+  }
+  /* END SMALLER HEADER */
+  /* END PREMIUM HEADER — shell/spacing */
+
+  /* START DARK LUXURY THEME — gold hairline instead of light-gray border */
+  .main-header {
+    border-bottom: 1px solid var(--header-border-color);
+    box-shadow: 0 1px 0 rgba(201, 169, 97, 0.06);
+  }
+  /* END DARK LUXURY THEME — gold hairline instead of light-gray border */
+
+  .header-left-wrap,
+  .header-right-wrap {
+    display: flex;
+    align-items: center;
+  }
+
+  .header-left-wrap {
+    justify-self: start;
+    gap: 40px;
+  }
+
+  .header-right-wrap {
+    justify-self: end;
+    gap: 30px;
+  }
+
+  .header-left,
+  .header-right-links {
+    display: flex;
+    /* START PREMIUM HEADER — nav item spacing */
+    gap: var(--nav-item-spacing);
+    /* END PREMIUM HEADER — nav item spacing */
+  }
+
+  /* START PREMIUM HEADER — premium nav link styling */
+  .header-left a,
+  .header-right-links a {
+    text-decoration: none;
+    /* START DARK LUXURY THEME — gold at rest, not just on hover */
+    color: var(--header-text-color);
+    /* END DARK LUXURY THEME */
+    font-size: var(--nav-font-size);
+    font-weight: var(--nav-font-weight);
+    letter-spacing: var(--nav-letter-spacing);
+    white-space: nowrap;
+    position: relative;
+    padding-bottom: 6px;
+    transition: color 0.3s ease, opacity 0.3s ease;
+  }
+
+  .header-left a::after,
+  .header-right-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--nav-hover-color);
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .header-left a:hover,
+  .header-right-links a:hover {
+    /* START DARK LUXURY THEME — slight fade on hover since base color is already gold */
+    opacity: 0.75;
+    /* END DARK LUXURY THEME */
+  }
+
+  .header-left a:hover::after,
+  .header-right-links a:hover::after {
+    width: 100%;
+  }
+
+  .header-left a.active,
+  .header-right-links a.active {
+    color: var(--nav-active-color);
+  }
+
+  .header-left a.active::after,
+  .header-right-links a.active::after {
+    width: 100%;
+    background-color: var(--nav-active-color);
+  }
+  /* END PREMIUM HEADER — premium nav link styling */
+
+  .header-center {
+    justify-self: center;
+    text-align: center;
+  }
+
+  /* START SCOPE FIX — renamed from .header-logo to avoid theme-check's
+     ValidScopedCSSClass warning about a generic class name potentially
+     being reused outside this section's rendered scope */
+  .main-header-fallback-logo {
+    font-size: 22px;
+    /* START DARK LUXURY THEME */
+    color: var(--header-text-color);
+    /* END DARK LUXURY THEME */
+    font-weight: 400;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .header-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .search-icon,
+  .cart-icon,
+  .account-icon {
+    cursor: pointer;
+    display: inline-flex;
+    /* START DARK LUXURY THEME */
+    color: var(--header-text-color);
+    /* END DARK LUXURY THEME */
+    transition: opacity 0.3s ease;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  .search-icon:hover,
+  .cart-icon:hover,
+  .account-icon:hover {
+    /* START DARK LUXURY THEME — fade instead of color swap since icons are already gold */
+    opacity: 0.75;
+  }
+
+  /* Hamburger Menu */
+  .hamburger-menu {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 6px;
+  }
+
+  .hamburger-menu span {
+    width: 25px;
+    height: 3px;
+    /* START DARK LUXURY THEME */
+    background-color: var(--header-text-color);
+    /* END DARK LUXURY THEME */
+    transition: 0.3s;
+  }
+
+  .hamburger-menu.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+  }
+
+  .hamburger-menu.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+  }
+
+  /* Mobile Menu */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 20;
+  }
+
+  .mobile-menu.active {
+    display: block;
+  }
+
+  .mobile-menu-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 300px;
+    height: 100%;
+    /* START DARK LUXURY THEME — now correctly resolves since --header-bg-color lives on :root */
+    background-color: var(--header-bg-color);
+    /* END DARK LUXURY THEME */
+    padding: 20px;
+    overflow-y: auto;
+    z-index: 21;
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    /* START DARK LUXURY THEME */
+    border-bottom: 1px solid var(--header-border-color);
+    /* END DARK LUXURY THEME */
+  }
+
+  .mobile-menu-close {
+    font-size: 24px;
+    cursor: pointer;
+    /* START DARK LUXURY THEME */
+    color: var(--header-text-color);
+    /* END DARK LUXURY THEME */
+    background: none;
+    border: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .mobile-menu-close:hover {
+    opacity: 0.75;
+  }
+
+  .mobile-menu-logo {
+    font-size: 18px;
+    /* START DARK LUXURY THEME */
+    color: var(--header-text-color);
+    /* END DARK LUXURY THEME */
+    font-weight: 400;
+  }
+
+  .mobile-menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* START PREMIUM HEADER — mobile nav link premium styling */
+  .mobile-menu-nav a,
+  .mobile-menu-nav button {
+    text-decoration: none;
+    /* START DARK LUXURY THEME — gold at rest */
+    color: var(--header-text-color);
+    /* END DARK LUXURY THEME */
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    padding: 16px 0;
+    /* START DARK LUXURY THEME */
+    border-bottom: 1px solid var(--header-border-color);
+    /* END DARK LUXURY THEME */
+    transition: opacity 0.3s ease, padding-left 0.3s ease;
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  .mobile-menu-nav a:hover,
+  .mobile-menu-nav button:hover {
+    opacity: 0.75;
+    padding-left: 6px;
+  }
+  /* END PREMIUM HEADER — mobile nav link premium styling */
+
+  /* START ACCOUNT POPUP — mobile menu icon row (Search / Account / Cart inside hamburger) */
+  .mobile-menu-icon-row {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 20px;
+    margin-top: 10px;
+  }
+
+  .mobile-menu-icon-row a,
+  .mobile-menu-icon-row button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    padding: 0;
+    width: auto;
+  }
+  /* END ACCOUNT POPUP */
+
+  /* Mobile layout: hamburger | logo | icons — logo stays perfectly centered */
+  @media (max-width: 768px) {
+    /* START SMALLER HEADER — tighter mobile bar */
+    .main-header {
+      padding: var(--header-padding-y-mobile) 16px;
+      min-height: var(--header-height-mobile);
+    }
+    /* END SMALLER HEADER */
+
+    .header-left,
+    .header-right-links {
+      display: none;
+    }
+
+    .header-left-wrap,
+    .header-right-wrap {
+      gap: 0;
+    }
+
+    .hamburger-menu {
+      display: flex;
+    }
+
+    .main-header-fallback-logo {
+      font-size: 15px;
+    }
+    /* END SCOPE FIX */
+
+    .header-icons {
+      gap: 14px;
+    }
+
+    .search-icon svg,
+    .cart-icon svg,
+    .account-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  /* START ACCOUNT POPUP — premium dropdown / bottom-sheet styling */
+  .account-popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 30;
+    opacity: 0;
+    transition: opacity var(--popup-anim-speed) ease;
+  }
+
+  .account-popup-overlay.active {
+    display: block;
+    opacity: 1;
+  }
+
+  .account-popup {
+    position: fixed;
+    top: 70px;
+    right: 40px;
+    width: 320px;
+    max-width: calc(100vw - 32px);
+    background-color: var(--header-bg-color);
+    border: 1px solid var(--header-border-color);
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(201, 169, 97, 0.08);
+    padding: 28px 24px 22px;
+    /* START ACCOUNT POPUP UX POLISH — subtle scale-in instead of a flat slide, reads more premium */
+    transform: translateY(-10px) scale(0.96);
+    transform-origin: top right;
+    opacity: 0;
+    transition: transform var(--popup-anim-speed) cubic-bezier(0.16, 1, 0.3, 1), opacity var(--popup-anim-speed) ease;
+    /* END ACCOUNT POPUP UX POLISH */
+  }
+
+  .account-popup-overlay.active .account-popup {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  .account-popup-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: var(--header-text-color);
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+  }
+
+  .account-popup-close:hover {
+    opacity: 1;
+  }
+
+  .account-popup-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .account-popup-icon {
+    font-size: 15px;
+    color: var(--header-text-color);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .account-popup-heading {
+    font-size: 20px;
+    color: var(--header-text-color);
+    margin-bottom: 6px;
+  }
+
+  /* START ACCOUNT POPUP UX POLISH — avatar + email for the logged-in view */
+  .account-popup-avatar {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    color: var(--header-bg-color);
+    background: linear-gradient(135deg, #e4c98a, var(--header-text-color) 55%, #a88238);
+  }
+
+  .account-popup-email {
+    font-size: 12px;
+    color: rgba(201, 169, 97, 0.6);
+    margin-top: 4px;
+  }
+
+  .account-popup-divider {
+    height: 1px;
+    background-color: var(--header-border-color);
+    margin: 18px 0 4px;
+  }
+  /* END ACCOUNT POPUP UX POLISH */
+
+  .account-popup-greeting {
+    font-size: 20px;
+    color: var(--header-text-color);
+  }
+
+  .account-popup-subtext {
+    font-size: 13px;
+    color: rgba(201, 169, 97, 0.7);
+    line-height: 1.5;
+  }
+
+  .account-popup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .account-popup-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+    border: 1px solid var(--header-text-color);
+  }
+
+  .account-popup-btn--primary {
+    background-color: var(--header-text-color);
+    color: var(--header-bg-color);
+  }
+
+  .account-popup-btn--secondary {
+    background-color: transparent;
+    color: var(--header-text-color);
+  }
+
+  .account-popup-btn:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+
+  .account-popup-menu {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .account-popup-menu a {
+    color: var(--header-text-color);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    padding: 12px 8px;
+    border-radius: 8px;
+    border-bottom: 1px solid var(--header-border-color);
+    transition: opacity 0.3s ease, padding-left 0.3s ease, background-color 0.3s ease;
+  }
+
+  .account-popup-menu a:last-child {
+    border-bottom: none;
+  }
+
+  .account-popup-menu a:hover {
+    opacity: 0.9;
+    padding-left: 12px;
+    background-color: rgba(201, 169, 97, 0.06);
+  }
+
+  /* Mobile: bottom-sheet behavior */
+  @media (max-width: 768px) {
+    .account-popup {
+      top: auto;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      width: 100%;
+      max-width: 100%;
+      border-radius: 18px 18px 0 0;
+      transform: translateY(100%);
+      padding-top: 22px;
+    }
+
+    /* START ACCOUNT POPUP UX POLISH — drag handle so the sheet reads as a native mobile sheet */
+    .account-popup::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 4px;
+      border-radius: 4px;
+      background-color: var(--header-border-color);
+    }
+    /* END ACCOUNT POPUP UX POLISH */
+
+    .account-popup-overlay.active .account-popup {
+      transform: translateY(0);
+    }
+  }
+  /* END ACCOUNT POPUP */
+{%- endstyle -%}
+
+<header class="main-header">
+  <!-- Left: hamburger (mobile) + nav links (desktop) -->
+  <div class="header-left-wrap">
+    <div class="hamburger-menu" onclick="toggleMobileMenu()" id="hamburgerMenu" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav class="header-left">
+      <!-- START PREMIUM HEADER — section-scroll aware links -->
+      <a
+        href="{{ section.settings.menu_item_1_link | default: '/collections/all' }}"
+        {% if section.settings.menu_item_1_section != blank %}data-scroll-target="{{ section.settings.menu_item_1_section }}"{% endif %}
+        class="{% if request.path == section.settings.menu_item_1_link %}active{% endif %}"
+      >{{ section.settings.menu_item_1 }}</a>
+      <a
+        href="{{ section.settings.menu_item_2_link | default: '/pages/science' }}"
+        {% if section.settings.menu_item_2_section != blank %}data-scroll-target="{{ section.settings.menu_item_2_section }}"{% endif %}
+        class="{% if request.path == section.settings.menu_item_2_link %}active{% endif %}"
+      >{{ section.settings.menu_item_2 }}</a>
+      <a
+        href="{{ section.settings.menu_item_3_link | default: '/pages/benefits' }}"
+        {% if section.settings.menu_item_3_section != blank %}data-scroll-target="{{ section.settings.menu_item_3_section }}"{% endif %}
+        class="{% if request.path == section.settings.menu_item_3_link %}active{% endif %}"
+      >{{ section.settings.menu_item_3 }}</a>
+      <!-- END PREMIUM HEADER — section-scroll aware links -->
+    </nav>
+  </div>
+
+  <!-- Center: Logo (always perfectly centered) -->
+  <div class="header-center">
+    {% comment %} START CENTER LOGO {% endcomment %}
+    {% if section.settings.enable_center_logo and section.settings.center_logo != blank %}
+      <a
+        href="{{ routes.root_url }}"
+        class="header-center-logo-link"
+        aria-label="{{ shop.name }}"
+      >
+        <img
+          src="{{ section.settings.center_logo | image_url: width: 600 }}"
+          srcset="
+            {{ section.settings.center_logo | image_url: width: 200 }} 200w,
+            {{ section.settings.center_logo | image_url: width: 400 }} 400w,
+            {{ section.settings.center_logo | image_url: width: 600 }} 600w
+          "
+          alt="{{ section.settings.center_logo.alt | default: shop.name }}"
+          width="{{ section.settings.center_logo.width }}"
+          height="{{ section.settings.center_logo.height }}"
+          class="header-center-logo-image"
+          loading="eager"
+        >
+      </a>
+    {% else %}
+      <div class="main-header-fallback-logo">{{ section.settings.logo_text }}</div>
+    {% endif %}
+    {% comment %} END CENTER LOGO {% endcomment %}
+  </div>
+
+  <!-- Right: nav links (desktop) + icons (always visible, single instance) -->
+  <div class="header-right-wrap">
+    <nav class="header-right-links">
+      <!-- START PREMIUM HEADER — section-scroll aware links -->
+      <a
+        href="{{ section.settings.menu_item_4_link | default: '/pages/lab-reports' }}"
+        {% if section.settings.menu_item_4_section != blank %}data-scroll-target="{{ section.settings.menu_item_4_section }}"{% endif %}
+        class="{% if request.path == section.settings.menu_item_4_link %}active{% endif %}"
+      >{{ section.settings.menu_item_4 }}</a>
+      <!-- END PREMIUM HEADER — section-scroll aware links -->
+
+      <!-- START TRACK ORDER — global Theme Setting, falls back to account/order history -->
+      <a
+        href="{{ settings.track_order_url | default: routes.account_url }}"
+      >{{ section.settings.menu_item_5 }}</a>
+      <!-- END TRACK ORDER -->
+    </nav>
+
+    <div class="header-icons">
+      <a href="{{ routes.search_url }}" class="search-icon" aria-label="Search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+      </a>
+
+      <!-- START ACCOUNT ICON -->
+      {% if settings.enable_account_popup %}
+        <button type="button" class="account-icon" aria-label="Account" onclick="toggleAccountPopup(event)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21a8 8 0 0 0-16 0"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+      {% else %}
+        <a href="{{ routes.account_url }}" class="account-icon" aria-label="Account">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21a8 8 0 0 0-16 0"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+      {% endif %}
+      <!-- END ACCOUNT ICON -->
+
+      <a href="{{ routes.cart_url }}" class="cart-icon" aria-label="Cart">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6z"></path>
+          <path d="M3 6h18"></path>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Drawer -->
+<div class="mobile-menu" id="mobileMenu" onclick="closeMobileMenuOnOverlay(event)">
+  <div class="mobile-menu-drawer" onclick="event.stopPropagation()">
+    <div class="mobile-menu-header">
+      <div class="mobile-menu-logo">{{ section.settings.logo_text }}</div>
+      <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+    </div>
+
+    <!-- START PREMIUM HEADER — mobile nav, section-scroll aware -->
+    <nav class="mobile-menu-nav">
+      <a
+        href="{{ section.settings.menu_item_1_link | default: '/collections/all' }}"
+        {% if section.settings.menu_item_1_section != blank %}data-scroll-target="{{ section.settings.menu_item_1_section }}"{% endif %}
+      >{{ section.settings.menu_item_1 }}</a>
+      <a
+        href="{{ section.settings.menu_item_2_link | default: '/pages/science' }}"
+        {% if section.settings.menu_item_2_section != blank %}data-scroll-target="{{ section.settings.menu_item_2_section }}"{% endif %}
+      >{{ section.settings.menu_item_2 }}</a>
+      <a
+        href="{{ section.settings.menu_item_3_link | default: '/pages/benefits' }}"
+        {% if section.settings.menu_item_3_section != blank %}data-scroll-target="{{ section.settings.menu_item_3_section }}"{% endif %}
+      >{{ section.settings.menu_item_3 }}</a>
+      <a
+        href="{{ section.settings.menu_item_4_link | default: '/pages/lab-reports' }}"
+        {% if section.settings.menu_item_4_section != blank %}data-scroll-target="{{ section.settings.menu_item_4_section }}"{% endif %}
+      >{{ section.settings.menu_item_4 }}</a>
+
+      <!-- START TRACK ORDER — mobile, falls back to account/order history -->
+      <a href="{{ settings.track_order_url | default: routes.account_url }}">{{ section.settings.menu_item_5 }}</a>
+      <!-- END TRACK ORDER -->
+    </nav>
+
+    <!-- START ACCOUNT POPUP — Search / Account / Cart also available inside the hamburger, per spec -->
+    <div class="mobile-menu-icon-row">
+      <a href="{{ routes.search_url }}" aria-label="Search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        Search
+      </a>
+
+      {% if settings.enable_account_popup %}
+        <button type="button" onclick="closeMobileMenu(); toggleAccountPopup(event);" aria-label="Account">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Account
+        </button>
+      {% else %}
+        <a href="{{ routes.account_url }}" aria-label="Account">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Account
+        </a>
+      {% endif %}
+
+      <a href="{{ routes.cart_url }}" aria-label="Cart">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        Cart
+      </a>
+    </div>
+    <!-- END ACCOUNT POPUP -->
+  </div>
+</div>
+
+<!-- START ACCOUNT POPUP — shared by desktop + mobile triggers -->
+<div class="account-popup-overlay" id="accountPopupOverlay" onclick="closeAccountPopupOnOverlay(event)">
+  <div class="account-popup" id="accountPopup" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Account">
+    <button class="account-popup-close" onclick="closeAccountPopup()" aria-label="Close">✕</button>
+
+    {% if customer %}
+      <!-- START ACCOUNT POPUP UX POLISH — logged-in view: avatar, name, email, divider, then menu -->
+      <div class="account-popup-header">
+        <div class="account-popup-avatar" aria-hidden="true">{{ customer.first_name | slice: 0, 1 | upcase }}{{ customer.last_name | slice: 0, 1 | upcase }}</div>
+        <p class="account-popup-greeting">Hello, {{ customer.first_name }}</p>
+        <p class="account-popup-email">{{ customer.email }}</p>
+      </div>
+      <div class="account-popup-divider"></div>
+      <nav class="account-popup-menu">
+        <a href="{{ routes.account_url }}">My Account</a>
+        <a href="{{ routes.account_url }}">My Orders</a>
+        <a href="{{ routes.account_addresses_url }}">Addresses</a>
+        {% if settings.show_wishlist %}
+          <a href="#">Wishlist</a>
+        {% endif %}
+        <a href="{{ settings.track_order_url | default: routes.account_url }}">Track Order</a>
+        <a href="{{ routes.account_logout_url }}">Logout</a>
+      </nav>
+      <!-- END ACCOUNT POPUP UX POLISH -->
+    {% else %}
+      <!-- START ACCOUNT POPUP UX POLISH — minimal guest view, Contact Support removed -->
+      <div class="account-popup-header">
+        <p class="account-popup-icon">👤 My Account</p>
+        <p class="account-popup-subtext">Login to your account to manage orders, addresses and purchases.</p>
+      </div>
+      <div class="account-popup-actions">
+        <a href="{{ routes.account_login_url }}" class="account-popup-btn account-popup-btn--primary">Login</a>
+        {% if settings.show_register_button %}
+          <a href="{{ routes.account_register_url }}" class="account-popup-btn account-popup-btn--secondary">Create Account</a>
+        {% endif %}
+      </div>
+      <!-- END ACCOUNT POPUP UX POLISH -->
+    {% endif %}
+  </div>
+</div>
+<!-- END ACCOUNT POPUP -->
+
+<script>
+  function toggleMobileMenu() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburgerMenu');
+    mobileMenu.classList.toggle('active');
+    hamburger.classList.toggle('active');
+  }
+
+  function closeMobileMenu() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburgerMenu');
+    mobileMenu.classList.remove('active');
+    hamburger.classList.remove('active');
+  }
+
+  function closeMobileMenuOnOverlay(event) {
+    if (event.target.id === 'mobileMenu') {
+      closeMobileMenu();
+    }
+  }
+
+  /* START ACCOUNT POPUP — open/close, click-outside-to-close, no page reload */
+  function toggleAccountPopup(e) {
+    if (e) e.preventDefault();
+    document.getElementById('accountPopupOverlay').classList.toggle('active');
+  }
+
+  function closeAccountPopup() {
+    document.getElementById('accountPopupOverlay').classList.remove('active');
+  }
+
+  function closeAccountPopupOnOverlay(event) {
+    if (event.target.id === 'accountPopupOverlay') {
+      closeAccountPopup();
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAccountPopup();
+  });
+  /* END ACCOUNT POPUP */
+
+  /* START PREMIUM HEADER — section-scroll navigation */
+  (function () {
+    var smoothScrollEnabled = {{ section.settings.enable_smooth_scroll | default: true }};
+
+    function isHomepage() {
+      return window.location.pathname === '/' || window.location.pathname === '/index' || window.location.pathname === '';
+    }
+
+    function scrollToTarget(targetId) {
+      var targetEl = document.getElementById(targetId);
+      if (!targetEl) return false;
+      targetEl.scrollIntoView({
+        behavior: smoothScrollEnabled ? 'smooth' : 'auto',
+        block: 'start'
+      });
+      return true;
+    }
+
+    document.querySelectorAll('[data-scroll-target]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var targetId = this.getAttribute('data-scroll-target');
+        if (!targetId) return;
+
+        if (isHomepage()) {
+          var scrolled = scrollToTarget(targetId);
+          if (scrolled) {
+            e.preventDefault();
+            if (typeof closeMobileMenu === 'function') closeMobileMenu();
+            history.pushState(null, '', '#' + targetId);
+          }
+        } else {
+          e.preventDefault();
+          window.location.href = '/#' + targetId;
+        }
+      });
+    });
+
+    window.addEventListener('load', function () {
+      if (isHomepage() && window.location.hash) {
+        var id = window.location.hash.substring(1);
+        setTimeout(function () {
+          scrollToTarget(id);
+        }, 250);
+      }
+    });
+  })();
+  /* END PREMIUM HEADER — section-scroll navigation */
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text",
+      "default": "HimaliRock"
+    },
+    {
+      "type": "header",
+      "content": "Centered Logo (Image)"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_center_logo",
+      "label": "Enable centered logo image",
+      "info": "When off, the text logo above is used instead.",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "center_logo",
+      "label": "Logo image",
+      "info": "Upload your HIMALIROCK gold logo here."
+    },
+    {
+      "type": "range",
+      "id": "center_logo_width_desktop",
+      "label": "Logo width (desktop, px)",
+      "min": 40,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 110
+    },
+    {
+      "type": "range",
+      "id": "center_logo_width_mobile",
+      "label": "Logo width (mobile, px)",
+      "min": 30,
+      "max": 250,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "center_logo_max_width",
+      "label": "Logo max width (px)",
+      "min": 60,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "default": 170
+    },
+    {
+      "type": "range",
+      "id": "center_logo_offset_x",
+      "label": "Horizontal offset — Desktop (px)",
+      "info": "Positive moves right, negative moves left.",
+      "min": -150,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "center_logo_offset_x_mobile",
+      "label": "Horizontal offset — Mobile (px)",
+      "info": "Positive moves right, negative moves left.",
+      "min": -100,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "center_logo_offset_y",
+      "label": "Vertical offset (px)",
+      "min": -60,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "center_logo_z_index",
+      "label": "Logo layer (z-index)",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Header bar size"
+    },
+    {
+      "type": "range",
+      "id": "header_height",
+      "label": "Header height — Desktop (px)",
+      "min": 28,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "header_height_mobile",
+      "label": "Header height — Mobile (px)",
+      "min": 24,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "header_padding_y",
+      "label": "Header vertical padding — Desktop (px)",
+      "min": 2,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "header_padding_y_mobile",
+      "label": "Header vertical padding — Mobile (px)",
+      "min": 2,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Navigation — Shop"
+    },
+    {
+      "type": "text",
+      "id": "menu_item_1",
+      "label": "Label",
+      "default": "SHOP"
+    },
+    {
+      "type": "url",
+      "id": "menu_item_1_link",
+      "label": "Link (used if no Section ID is set)"
+    },
+    {
+      "type": "text",
+      "id": "menu_item_1_section",
+      "label": "Homepage Section ID to scroll to",
+      "info": "Enter the id of a section on your homepage (e.g. product-section). Leave blank to use the Link above instead."
+    },
+    {
+      "type": "header",
+      "content": "Navigation — Science"
+    },
+    {
+      "type": "text",
+      "id": "menu_item_2",
+      "label": "Label",
+      "default": "SCIENCE"
+    },
+    {
+      "type": "url",
+      "id": "menu_item_2_link",
+      "label": "Link (used if no Section ID is set)"
+    },
+    {
+      "type": "text",
+      "id": "menu_item_2_section",
+      "label": "Homepage Section ID to scroll to",
+      "info": "e.g. science-section. Leave blank to use the Link above instead."
+    },
+    {
+      "type": "header",
+      "content": "Navigation — Benefits"
+    },
+    {
+      "type": "text",
+      "id": "menu_item_3",
+      "label": "Label",
+      "default": "BENEFITS"
+    },
+    {
+      "type": "url",
+      "id": "menu_item_3_link",
+      "label": "Link (used if no Section ID is set)"
+    },
+    {
+      "type": "text",
+      "id": "menu_item_3_section",
+      "label": "Homepage Section ID to scroll to",
+      "info": "e.g. benefits-section. Leave blank to use the Link above instead."
+    },
+    {
+      "type": "header",
+      "content": "Navigation — Lab Reports"
+    },
+    {
+      "type": "text",
+      "id": "menu_item_4",
+      "label": "Label",
+      "default": "LAB REPORTS"
+    },
+    {
+      "type": "url",
+      "id": "menu_item_4_link",
+      "label": "Link (used if no Section ID is set)"
+    },
+    {
+      "type": "text",
+      "id": "menu_item_4_section",
+      "label": "Homepage Section ID to scroll to",
+      "info": "e.g. transparency-section. Leave blank to use the Link above instead."
+    },
+    {
+      "type": "header",
+      "content": "Navigation — Track Order"
+    },
+    {
+      "type": "paragraph",
+      "content": "The Track Order link uses the global \"Track Order URL\" set in Theme Settings → Account & Order Tracking. If left blank there, it automatically falls back to the customer's account/order history page."
+    },
+    {
+      "type": "text",
+      "id": "menu_item_5",
+      "label": "Label",
+      "default": "TRACK ORDER"
+    },
+    {
+      "type": "header",
+      "content": "Premium Navigation Style"
+    },
+    {
+      "type": "range",
+      "id": "nav_font_size",
+      "label": "Navigation font size (px)",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "select",
+      "id": "nav_font_weight",
+      "label": "Navigation font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "range",
+      "id": "nav_letter_spacing",
+      "label": "Navigation letter spacing (px)",
+      "min": 0,
+      "max": 4,
+      "step": 0.1,
+      "unit": "px",
+      "default": 1.2
+    },
+    {
+      "type": "range",
+      "id": "nav_item_spacing",
+      "label": "Spacing between nav items (px)",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "color",
+      "id": "nav_hover_color",
+      "label": "Hover / active color",
+      "default": "#C9A961"
+    },
+    {
+      "type": "color",
+      "id": "nav_active_color",
+      "label": "Active page color",
+      "default": "#C9A961"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_smooth_scroll",
+      "label": "Enable smooth scroll to sections",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Black & Gold Theme — Header Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Header Background Color",
+      "info": "For a seamless blend, match this to the background color baked into your logo image (eyedrop it in Photoshop/Figma).",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Header Text Color",
+      "info": "Used for nav links, icons, hamburger, and the fallback text logo. Defaults to gold.",
+      "default": "#C9A961"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Header Border Color",
+      "info": "Subtle hairline under the header and inside the mobile drawer.",
+      "default": "#2A2620"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}

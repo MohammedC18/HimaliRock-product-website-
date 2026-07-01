@@ -1,0 +1,404 @@
+{{ 'luxury-collection.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  ==========================================================================
+  REDESIGN PASS — visual system rebuilt to match the HimaliRock reference
+  (editorial serif hero, single-row tab/search/sort control bar, single
+  column mobile grid, two-tone serif-italic product titles).
+
+  Scope: this section only (shop/collection grid). No header, nav, or
+  announcement bar markup is touched here.
+
+  All data/logic is unchanged: collection.sort_by, collection.current_tags,
+  section.blocks (category filters), search.terms, paginate, product
+  tags/images/price, add-to-cart AJAX. Only markup/classes changed.
+  ==========================================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign section_id = section.id
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign current_tags = collection.current_tags
+-%}
+
+{%- style -%}
+  {{ section.settings.heading_font | font_face: font_display: 'swap' }}
+  {{ section.settings.body_font | font_face: font_display: 'swap' }}
+
+  #lux-collection-{{ section_id }} {
+    --lux-serif: {{ section.settings.heading_font.family }}, {{ section.settings.heading_font.fallback_families }};
+    --lux-sans: {{ section.settings.body_font.family }}, {{ section.settings.body_font.fallback_families }};
+  }
+{%- endstyle -%}
+
+<section
+  class="lux-collection"
+  id="lux-collection-{{ section_id }}"
+  data-section-id="{{ section_id }}"
+  style="
+    --lux-bg: {{ section.settings.bg_color }};
+    --lux-text: {{ section.settings.text_color }};
+    --lux-accent: {{ section.settings.accent_color }};
+  "
+>
+
+  {%- comment -%} ============ HERO ============ {%- endcomment -%}
+  <div class="lux-hero" data-lux-fade>
+    <p class="lux-hero__eyebrow">{{ section.settings.eyebrow | default: 'The Collection' }}</p>
+    <h1 class="lux-hero__title">{{ section.settings.heading | default: 'Shop' }}</h1>
+    {%- if section.settings.subtext != blank -%}
+      <p class="lux-hero__subtext">{{ section.settings.subtext }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%}
+    ============ CONTROL BAR ============
+    Single row on desktop: text-tab filters (left) | search icon + sort (right).
+    On mobile the search field collapses behind an icon and expands in place
+    of the tabs when opened, matching the reference's compact mobile header.
+  {%- endcomment -%}
+  <div class="lux-control-bar" data-lux-fade data-lux-controlbar>
+    <nav class="lux-filters" aria-label="Filter products by category">
+      <ul class="lux-filters__list" role="list">
+        <li>
+          <a href="{{ collection.url }}" class="lux-filters__item{% if current_tags == blank %} is-active{% endif %}"{% if current_tags == blank %} aria-current="true"{% endif %}>All</a>
+        </li>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'category' -%}
+            {%- liquid
+              assign tag_handle = block.settings.tag | handleize
+              assign is_active = false
+              if current_tags contains block.settings.tag
+                assign is_active = true
+              endif
+            -%}
+            <li {{ block.shopify_attributes }}>
+              <a href="{{ collection.url }}/{{ tag_handle }}" class="lux-filters__item{% if is_active %} is-active{% endif %}"{% if is_active %} aria-current="true"{% endif %}>{{ block.settings.label }}</a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="lux-control-bar__right">
+      <div class="lux-search" data-lux-search>
+        <button
+          type="button"
+          class="lux-search__toggle"
+          data-lux-search-toggle
+          aria-expanded="false"
+          aria-label="Search products"
+        >
+          <svg class="lux-search__icon lux-search__icon--find" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="11.2" y1="11.2" x2="15" y2="15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <svg class="lux-search__icon lux-search__icon--close" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <form action="{{ routes.search_url }}" method="get" role="search" class="lux-search__form">
+          <label for="lux-search-input-{{ section_id }}" class="visually-hidden">Search products</label>
+          <input
+            type="search"
+            id="lux-search-input-{{ section_id }}"
+            name="q"
+            class="lux-search__input"
+            placeholder="Search the collection"
+            value="{{ search.terms | escape }}"
+            autocomplete="off"
+          >
+          <input type="hidden" name="type" value="product">
+        </form>
+      </div>
+
+      <div class="lux-sort">
+        <label for="lux-sort-select-{{ section_id }}" class="visually-hidden">Sort products</label>
+        <select
+          id="lux-sort-select-{{ section_id }}"
+          class="lux-sort__select"
+          data-lux-sort
+          data-collection-url="{{ collection.url }}"
+        >
+          <option value="manual" {% if sort_by == 'manual' %}selected{% endif %}>Featured</option>
+          <option value="best-selling" {% if sort_by == 'best-selling' %}selected{% endif %}>Bestselling</option>
+          <option value="title-ascending" {% if sort_by == 'title-ascending' %}selected{% endif %}>A–Z</option>
+          <option value="title-descending" {% if sort_by == 'title-descending' %}selected{% endif %}>Z–A</option>
+          <option value="price-ascending" {% if sort_by == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
+          <option value="price-descending" {% if sort_by == 'price-descending' %}selected{% endif %}>Price: High to Low</option>
+          <option value="created-descending" {% if sort_by == 'created-descending' %}selected{% endif %}>Newest</option>
+        </select>
+        <svg class="lux-sort__caret" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+          <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} ============ PRODUCT GRID (unchanged query/pagination logic) ============ {%- endcomment -%}
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    {%- if collection.products.size > 0 -%}
+      <ul class="lux-grid" role="list">
+        {%- for product in collection.products -%}
+          {%- liquid
+            assign secondary_image = product.images[1]
+            assign badge_text = blank
+            if product.tags contains 'bestseller'
+              assign badge_text = 'Bestseller'
+            elsif product.tags contains 'reserve'
+              assign badge_text = 'Reserve'
+            elsif product.tags contains 'new'
+              assign badge_text = 'New'
+            elsif product.tags contains 'limited'
+              assign badge_text = 'Limited'
+            elsif product.compare_at_price > product.price
+              assign badge_text = 'sale'
+            endif
+
+            assign show_add_to_cart = false
+            if product.variants.size == 1 and product.available
+              assign show_add_to_cart = true
+            endif
+
+            assign title_words = product.title | split: ' '
+            assign word_count = title_words.size
+            assign accent_word = blank
+            if word_count == 2
+              assign accent_word = title_words[1]
+            elsif word_count >= 3
+              assign accent_word = title_words[1]
+            endif
+            assign styled_title = product.title
+            if accent_word != blank
+              assign accent_html = '<span class="lux-card__title-accent">' | append: accent_word | append: '</span>'
+              assign styled_title = product.title | replace_first: accent_word, accent_html
+            endif
+          -%}
+          <li class="lux-card" data-lux-fade style="--lux-delay: {{ forloop.index0 | times: 60 | at_most: 480 }}ms">
+
+            <div class="lux-card__media">
+              <a href="{{ product.url }}" class="lux-card__media-link" tabindex="-1" aria-hidden="true">
+                {%- if product.featured_image -%}
+                  <img
+                    class="lux-card__image lux-card__image--primary"
+                    src="{{ product.featured_image | image_url: width: 900 }}"
+                    srcset="{{ product.featured_image | image_url: width: 600 }} 600w, {{ product.featured_image | image_url: width: 900 }} 900w, {{ product.featured_image | image_url: width: 1200 }} 1200w"
+                    sizes="(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw"
+                    alt=""
+                    loading="lazy"
+                    width="{{ product.featured_image.width }}"
+                    height="{{ product.featured_image.height }}"
+                  >
+                {%- else -%}
+                  <div class="lux-card__placeholder">{{ 'product-1' | placeholder_svg_tag: 'lux-card__placeholder-svg' }}</div>
+                {%- endif -%}
+
+                {%- if secondary_image -%}
+                  <img
+                    class="lux-card__image lux-card__image--secondary"
+                    src="{{ secondary_image | image_url: width: 900 }}"
+                    alt=""
+                    loading="lazy"
+                    width="{{ secondary_image.width }}"
+                    height="{{ secondary_image.height }}"
+                  >
+                {%- endif -%}
+              </a>
+
+              {%- if badge_text == 'sale' -%}
+                {%- liquid
+                  assign discount = product.compare_at_price | minus: product.price
+                  assign discount_pct = discount | times: 100.0 | divided_by: product.compare_at_price | round
+                -%}
+                <span class="lux-card__badge lux-card__badge--sale">Save {{ discount_pct }}%</span>
+              {%- elsif badge_text != blank -%}
+                <span class="lux-card__badge">{{ badge_text }}</span>
+              {%- endif -%}
+
+              {%- if show_add_to_cart -%}
+                <button
+                  type="button"
+                  class="lux-card__add"
+                  data-lux-add-to-cart
+                  data-variant-id="{{ product.variants.first.id }}"
+                  aria-label="Add {{ product.title | escape }} to cart"
+                >
+                  <span class="lux-card__add-icon lux-card__add-icon--plus" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="lux-card__add-icon lux-card__add-icon--check" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M3 8.5L6.5 12L13 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </button>
+              {%- endif -%}
+            </div>
+
+            <a href="{{ product.url }}" class="lux-card__info-link">
+              <div class="lux-card__info">
+                <div class="lux-card__text">
+                  <h2 class="lux-card__title">
+                    {{ styled_title }}
+                  </h2>
+                  {%- if product.metafields.custom.subtitle != blank -%}
+                    <p class="lux-card__subtitle">{{ product.metafields.custom.subtitle }}</p>
+                  {%- elsif product.type != blank -%}
+                    <p class="lux-card__subtitle">{{ product.type }}</p>
+                  {%- endif -%}
+                </div>
+                <div class="lux-card__price">
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="lux-card__price--sale">{{ product.price | money }}</span>
+                    <span class="lux-card__price--compare">{{ product.compare_at_price | money }}</span>
+                  {%- else -%}
+                    <span>{{ product.price | money }}</span>
+                  {%- endif -%}
+                </div>
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="lux-pagination" role="navigation" aria-label="Pagination">
+          {%- if paginate.previous -%}
+            <a href="{{ paginate.previous.url }}" class="lux-pagination__link">Previous</a>
+          {%- endif -%}
+          <span class="lux-pagination__status">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {%- if paginate.next -%}
+            <a href="{{ paginate.next.url }}" class="lux-pagination__link">Next</a>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- else -%}
+      <div class="lux-empty">
+        <p>No products found{% if search.terms != blank %} for “{{ search.terms }}”{% endif %}.</p>
+        <a href="{{ collection.url }}" class="lux-empty__reset">Clear filters</a>
+      </div>
+    {%- endif -%}
+  {%- endpaginate -%}
+
+  <div class="visually-hidden" role="status" aria-live="polite" data-lux-cart-status></div>
+</section>
+
+<script src="{{ 'luxury-collection.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Luxury Collection Grid",
+  "tag": "section",
+  "class": "section-luxury-collection",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "The Collection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Shop."
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Supporting text",
+      "default": "Every form of the ritual. All single-origin, all sun-purified."
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "playfair_display_n4",
+      "info": "Served from Shopify's font library — no external requests."
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font",
+      "default": "helvetica_n4"
+    },
+    {
+      "type": "header",
+      "content": "Grid"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 6,
+      "max": 48,
+      "step": 6,
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F8F4EC"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#14110E"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (gold)",
+      "default": "#AD8342"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category filter",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Display label",
+          "default": "Resin"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Product tag to filter by",
+          "info": "Must match a tag applied to products, e.g. resin",
+          "default": "resin"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Collection Grid",
+      "blocks": [
+        { "type": "category", "settings": { "label": "Resin", "tag": "resin" } },
+        { "type": "category", "settings": { "label": "Powder", "tag": "powder" } },
+        { "type": "category", "settings": { "label": "Bundle", "tag": "bundle" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

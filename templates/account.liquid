@@ -1,0 +1,129 @@
+{% layout 'theme' %}
+
+{{ 'customer-account.css' | asset_url | stylesheet_tag }}
+
+<div class="customer-dashboard">
+
+  <div class="customer-dashboard-header">
+    <div class="customer-dashboard-welcome">
+      <div class="customer-dashboard-avatar" aria-hidden="true">{{ customer.first_name | slice: 0, 1 | upcase }}{{ customer.last_name | slice: 0, 1 | upcase }}</div>
+      <div>
+        <h1>Welcome back, {{ customer.first_name }}</h1>
+        <p>{{ customer.email }}</p>
+      </div>
+    </div>
+    <a href="{{ routes.account_logout_url }}" class="account-popup-btn account-popup-btn--secondary customer-dashboard-logout">Logout</a>
+  </div>
+
+  <!-- Quick stats -->
+  <div class="customer-dashboard-stats">
+    <div class="customer-stat-card">
+      <div class="customer-stat-value">{{ customer.orders_count }}</div>
+      <div class="customer-stat-label">Total Orders</div>
+    </div>
+    <div class="customer-stat-card">
+      <div class="customer-stat-value">{{ customer.total_spent | money }}</div>
+      <div class="customer-stat-label">Total Spent</div>
+    </div>
+    <div class="customer-stat-card">
+      <div class="customer-stat-value">{{ customer.addresses.size }}</div>
+      <div class="customer-stat-label">Saved Addresses</div>
+    </div>
+  </div>
+
+  <div class="customer-dashboard-grid">
+
+    <!-- Profile Information -->
+    <section class="customer-card">
+      <div class="customer-card-head">
+        <h2>Profile Information</h2>
+      </div>
+      <p>{{ customer.name }}</p>
+      <p>{{ customer.email }}</p>
+      {% if customer.phone %}<p>{{ customer.phone }}</p>{% endif %}
+    </section>
+
+    <!-- Account Details -->
+    <section class="customer-card">
+      <div class="customer-card-head">
+        <h2>Account Details</h2>
+      </div>
+      <p>Email marketing: {% if customer.accepts_marketing %}Subscribed{% else %}Not subscribed{% endif %}</p>
+      <p>Total orders placed: {{ customer.orders_count }}</p>
+      <a href="{{ routes.account_login_url }}">Manage account settings →</a>
+    </section>
+
+    <!-- Addresses -->
+    <section class="customer-card customer-card--wide">
+      <div class="customer-card-head">
+        <h2>Addresses</h2>
+        <a href="{{ routes.account_addresses_url }}">Manage Addresses →</a>
+      </div>
+      {% if customer.addresses.size > 0 %}
+        {% for address in customer.addresses limit: 2 %}
+          <div class="customer-address-block">
+            <p>
+              {{ address.address1 }}{% if address.address2 != blank %}, {{ address.address2 }}{% endif %}<br>
+              {{ address.city }}, {{ address.province }} {{ address.zip }}<br>
+              {{ address.country }}
+              {% if address == customer.default_address %} — <strong>Default</strong>{% endif %}
+            </p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No addresses saved yet.</p>
+      {% endif %}
+    </section>
+
+    <!-- Recent Orders -->
+    <section class="customer-card customer-card--wide">
+      <div class="customer-card-head">
+        <h2>Recent Orders</h2>
+      </div>
+      {% if customer.orders.size > 0 %}
+        <div class="customer-orders-table-wrap">
+          <table class="customer-orders-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Date</th>
+                <th>Payment</th>
+                <th>Fulfillment</th>
+                <th>Price</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in customer.orders limit: 6 %}
+                {% assign order_tracking_url = blank %}
+                {% for fulfillment in order.fulfillments %}
+                  {% if fulfillment.tracking_number != blank %}
+                    {% assign order_tracking_url = fulfillment.tracking_url | default: settings.track_order_url %}
+                  {% endif %}
+                {% endfor %}
+                <tr>
+                  <td>{{ order.name }}</td>
+                  <td>{{ order.created_at | date: "%d %b %Y" }}</td>
+                  <td><span class="customer-status-pill customer-status-pill--{{ order.financial_status }}">{{ order.financial_status | capitalize | default: 'Pending' }}</span></td>
+                  <td><span class="customer-status-pill customer-status-pill--{{ order.fulfillment_status }}">{{ order.fulfillment_status | capitalize | default: 'Unfulfilled' }}</span></td>
+                  <td>{{ order.total_price | money }}</td>
+                  <td>
+                    <div class="customer-order-actions">
+                      <a href="{{ order.customer_url }}" class="customer-mini-btn">View Order</a>
+                      {% if order_tracking_url != blank %}
+                        <a href="{{ order_tracking_url }}" target="_blank" rel="noopener" class="customer-mini-btn customer-mini-btn--filled">Track</a>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="customer-empty-state">You haven't placed any orders yet.</p>
+      {% endif %}
+    </section>
+
+  </div>
+</div>

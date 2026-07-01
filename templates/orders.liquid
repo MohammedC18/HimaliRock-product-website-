@@ -1,0 +1,62 @@
+{% layout 'theme' %}
+
+{{ 'customer-account.css' | asset_url | stylesheet_tag }}
+
+<div class="customer-order-detail">
+  <h1>Order {{ order.name }}</h1>
+  <p class="customer-order-meta">
+    {{ order.created_at | date: "%d %b %Y" }}
+    &middot;
+    <span class="customer-status-pill customer-status-pill--{{ order.financial_status }}">{{ order.financial_status | capitalize | default: 'Pending' }}</span>
+    <span class="customer-status-pill customer-status-pill--{{ order.fulfillment_status }}">{{ order.fulfillment_status | capitalize | default: 'Unfulfilled' }}</span>
+    &middot; {{ order.total_price | money }}
+  </p>
+
+  <!--
+    Track Shipment button logic:
+    Shiprocket writes tracking info onto the order's native fulfillment object
+    (tracking_number / tracking_url) when it ships an order. If no tracking
+    number exists yet, the button is hidden — falls back to the global
+    Track Order URL only if a tracking number exists but no direct URL was set.
+  -->
+  {% assign tracking_number = blank %}
+  {% assign tracking_url = blank %}
+  {% for fulfillment in order.fulfillments %}
+    {% if fulfillment.tracking_number != blank %}
+      {% assign tracking_number = fulfillment.tracking_number %}
+      {% assign tracking_url = fulfillment.tracking_url %}
+    {% endif %}
+  {% endfor %}
+
+  {% if tracking_number != blank %}
+    <a
+      href="{{ tracking_url | default: settings.track_order_url }}"
+      target="_blank"
+      rel="noopener"
+      class="account-popup-btn account-popup-btn--primary"
+    >Track Shipment</a>
+  {% endif %}
+
+  <table class="customer-orders-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line_item in order.line_items %}
+        <tr>
+          <td>{{ line_item.title }}</td>
+          <td>{{ line_item.quantity }}</td>
+          <td>{{ line_item.final_price | money }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p style="margin-top: 24px;">
+    <a href="{{ routes.account_url }}">&larr; Back to Account</a>
+  </p>
+</div>

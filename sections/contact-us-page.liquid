@@ -1,0 +1,904 @@
+{%- liquid
+  assign section_id = 'contact-page-' | append: section.id
+-%}
+
+{%- style -%}
+  #{{ section_id }} {
+    --cp-dark-bg: {{ section.settings.dark_bg_color }};
+    --cp-dark-heading: {{ section.settings.dark_heading_color }};
+    --cp-dark-accent: {{ section.settings.accent_color }};
+    --cp-dark-body: {{ section.settings.dark_body_color }};
+    --cp-card-bg: {{ section.settings.card_bg_color }};
+    --cp-card-border: {{ section.settings.card_border_color }};
+
+    --cp-light-bg: {{ section.settings.light_bg_color }};
+    --cp-light-heading: {{ section.settings.light_heading_color }};
+    --cp-light-body: {{ section.settings.light_body_color }};
+    --cp-form-bg: {{ section.settings.form_bg_color }};
+    --cp-input-border: {{ section.settings.input_border_color }};
+
+    display: block;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Top dark "Let's Connect" banner ---------- */
+  #{{ section_id }} .cp-connect {
+    background-color: var(--cp-dark-bg);
+    padding: 72px 32px;
+  }
+
+  #{{ section_id }} .cp-connect__inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  #{{ section_id }} .cp-connect__eyebrow {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cp-dark-accent);
+    margin: 0 0 18px;
+  }
+
+  #{{ section_id }} .cp-connect__heading {
+    font-family: var(--font-heading-family, Georgia, 'Times New Roman', serif);
+    font-weight: 400;
+    line-height: 1.12;
+    margin: 0 0 20px;
+    color: var(--cp-dark-heading);
+  }
+
+  #{{ section_id }} .cp-connect__heading-line1 {
+    display: block;
+    font-size: 44px;
+  }
+
+  #{{ section_id }} .cp-connect__heading-line2 {
+    display: block;
+    font-size: 44px;
+    font-style: italic;
+    color: var(--cp-dark-accent);
+  }
+
+  #{{ section_id }} .cp-connect__text {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--cp-dark-body);
+    max-width: 34ch;
+    margin: 0;
+  }
+
+  #{{ section_id }} .cp-connect__cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  #{{ section_id }} .cp-card {
+    background-color: var(--cp-card-bg);
+    border: 1px solid var(--cp-card-border);
+    border-radius: 14px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  #{{ section_id }} a.cp-card--link {
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.3s ease, transform 0.25s ease;
+  }
+
+  #{{ section_id }} a.cp-card--link:hover {
+    border-color: var(--cp-dark-accent);
+    transform: translateY(-3px);
+  }
+
+  #{{ section_id }} .cp-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--cp-dark-accent);
+  }
+
+  #{{ section_id }} .cp-card__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  #{{ section_id }} .cp-card__title {
+    font-family: var(--font-heading-family, Georgia, 'Times New Roman', serif);
+    font-size: 19px;
+    color: var(--cp-dark-heading);
+    margin: 0;
+  }
+
+  #{{ section_id }} .cp-card__desc {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--cp-dark-body);
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  #{{ section_id }} .cp-card__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--cp-dark-accent);
+    color: var(--cp-dark-heading);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    align-self: flex-start;
+  }
+
+  #{{ section_id }} .cp-card__btn:hover {
+    background-color: var(--cp-dark-accent);
+    color: var(--cp-dark-bg);
+  }
+
+  /* ---------- Bottom light "Contact Us" section ---------- */
+  #{{ section_id }} .cp-form-section {
+    background-color: var(--cp-light-bg);
+    padding: 80px 32px;
+  }
+
+  #{{ section_id }} .cp-form-section__inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  #{{ section_id }} .cp-info__eyebrow {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cp-dark-accent);
+    margin: 0 0 18px;
+  }
+
+  #{{ section_id }} .cp-info__heading {
+    font-family: var(--font-heading-family, Georgia, 'Times New Roman', serif);
+    font-weight: 400;
+    line-height: 1.12;
+    margin: 0 0 20px;
+    color: var(--cp-light-heading);
+  }
+
+  #{{ section_id }} .cp-info__heading-line1 {
+    display: block;
+    font-size: 42px;
+  }
+
+  #{{ section_id }} .cp-info__heading-line2 {
+    display: block;
+    font-size: 42px;
+  }
+
+  #{{ section_id }} .cp-info__heading-accent {
+    font-style: italic;
+    color: var(--cp-dark-accent);
+  }
+
+  #{{ section_id }} .cp-info__text {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--cp-light-body);
+    max-width: 40ch;
+    margin: 0 0 36px;
+  }
+
+  #{{ section_id }} .cp-info__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-bottom: 36px;
+  }
+
+  #{{ section_id }} .cp-info__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  #{{ section_id }} .cp-info__row-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--cp-dark-accent);
+  }
+
+  #{{ section_id }} .cp-info__row-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  #{{ section_id }} .cp-info__row-title {
+    font-family: var(--font-heading-family, Georgia, 'Times New Roman', serif);
+    font-size: 16px;
+    color: var(--cp-light-heading);
+    margin: 0 0 4px;
+  }
+
+  #{{ section_id }} .cp-info__row-detail {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 13.5px;
+    color: var(--cp-light-body);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  #{{ section_id }} .cp-info__social-label {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cp-light-body);
+    margin: 0 0 12px;
+  }
+
+  #{{ section_id }} .cp-info__social-icons {
+    display: flex;
+    gap: 12px;
+  }
+
+  #{{ section_id }} .cp-info__social-icons a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--cp-light-heading);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  #{{ section_id }} .cp-info__social-icons a:hover {
+    background-color: var(--cp-dark-accent);
+    color: #ffffff;
+  }
+
+  #{{ section_id }} .cp-info__social-icons svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* ---------- Form card ---------- */
+  #{{ section_id }} .cp-form-card {
+    background-color: var(--cp-form-bg);
+    border-radius: 20px;
+    padding: 44px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+  }
+
+  #{{ section_id }} .cp-form-card__title {
+    font-family: var(--font-heading-family, Georgia, 'Times New Roman', serif);
+    font-size: 26px;
+    color: var(--cp-light-heading);
+    margin: 0 0 6px;
+  }
+
+  #{{ section_id }} .cp-form-card__subtitle {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 13.5px;
+    color: var(--cp-light-body);
+    margin: 0 0 28px;
+  }
+
+  #{{ section_id }} .cp-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  #{{ section_id }} .cp-form-field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #{{ section_id }} .cp-form-field--full {
+    margin-bottom: 18px;
+  }
+
+  #{{ section_id }} .cp-form-field label {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cp-light-body);
+    margin-bottom: 8px;
+  }
+
+  #{{ section_id }} .cp-form-field input,
+  #{{ section_id }} .cp-form-field textarea {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 14.5px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--cp-input-border);
+    border-radius: 10px;
+    background-color: #fdfcfa;
+    color: var(--cp-light-heading);
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  }
+
+  #{{ section_id }} .cp-form-field input:focus,
+  #{{ section_id }} .cp-form-field textarea:focus {
+    outline: none;
+    border-color: var(--cp-dark-accent);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.14);
+  }
+
+  #{{ section_id }} .cp-form-field input::placeholder,
+  #{{ section_id }} .cp-form-field textarea::placeholder {
+    color: rgba(0, 0, 0, 0.28);
+  }
+
+  #{{ section_id }} .cp-form-field textarea {
+    resize: vertical;
+    min-height: 130px;
+  }
+
+  #{{ section_id }} .cp-form-submit {
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 17px;
+    margin-top: 6px;
+    background-color: var(--cp-light-heading);
+    color: var(--cp-form-bg);
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  }
+
+  #{{ section_id }} .cp-form-submit:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  #{{ section_id }} .cp-form-submit svg {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.3s ease;
+  }
+
+  #{{ section_id }} .cp-form-submit:hover svg {
+    transform: translateX(3px);
+  }
+
+  #{{ section_id }} .cp-form-success {
+    background-color: rgba(60, 130, 90, 0.12);
+    color: #2f6b47;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 13.5px;
+    margin-bottom: 20px;
+  }
+
+  #{{ section_id }} .cp-form-errors {
+    background-color: rgba(180, 60, 60, 0.1);
+    color: #a13a3a;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 13.5px;
+    margin-bottom: 20px;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media screen and (max-width: 900px) {
+    #{{ section_id }} .cp-connect__inner,
+    #{{ section_id }} .cp-form-section__inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    #{{ section_id }} .cp-connect {
+      padding: 40px 20px;
+    }
+
+    #{{ section_id }} .cp-form-section {
+      padding: 48px 20px;
+    }
+
+    #{{ section_id }} .cp-connect__text {
+      max-width: none;
+    }
+
+    /* Cards become simple borderless rows on mobile — no heavy box */
+    #{{ section_id }} .cp-connect__cards {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    #{{ section_id }} .cp-card {
+      background-color: transparent;
+      border: none;
+      border-bottom: 1px solid var(--cp-card-border);
+      border-radius: 0;
+      padding: 20px 0;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    #{{ section_id }} .cp-connect__cards > .cp-card:last-child {
+      border-bottom: none;
+    }
+
+    #{{ section_id }} .cp-card__icon {
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    #{{ section_id }} .cp-card__title {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    #{{ section_id }} .cp-card__desc {
+      flex-basis: 100%;
+      margin-left: 58px;
+      flex-grow: 0;
+    }
+
+    #{{ section_id }} .cp-card__btn {
+      margin-left: 58px;
+    }
+
+    #{{ section_id }} .cp-connect__heading-line1,
+    #{{ section_id }} .cp-connect__heading-line2,
+    #{{ section_id }} .cp-info__heading-line1,
+    #{{ section_id }} .cp-info__heading-line2 {
+      font-size: 30px;
+    }
+
+    /* Form card — full width, no side overflow, tighter spacing */
+    #{{ section_id }} .cp-form-card {
+      padding: 24px 18px;
+      border-radius: 12px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    #{{ section_id }} .cp-form-card__title {
+      font-size: 20px;
+      margin-bottom: 18px;
+    }
+
+    #{{ section_id }} .cp-form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-bottom: 0;
+    }
+
+    #{{ section_id }} .cp-form-field {
+      margin-bottom: 14px;
+    }
+
+    #{{ section_id }} .cp-form-field input,
+    #{{ section_id }} .cp-form-field textarea {
+      font-size: 16px;
+      padding: 12px 14px;
+    }
+
+    #{{ section_id }} .cp-info__rows {
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+  }
+{%- endstyle -%}
+
+<div id="{{ section_id }}" {{ section.shopify_attributes }}>
+
+  <!-- Top: Let's Connect banner -->
+  <div class="cp-connect">
+    <div class="cp-connect__inner">
+      <div>
+        {% if section.settings.connect_eyebrow != blank %}
+          <p class="cp-connect__eyebrow">{{ section.settings.connect_eyebrow }}</p>
+        {% endif %}
+        <h1 class="cp-connect__heading">
+          {% if section.settings.connect_heading_line1 != blank %}
+            <span class="cp-connect__heading-line1">{{ section.settings.connect_heading_line1 }}</span>
+          {% endif %}
+          {% if section.settings.connect_heading_line2 != blank %}
+            <span class="cp-connect__heading-line2">{{ section.settings.connect_heading_line2 }}</span>
+          {% endif %}
+        </h1>
+        {% if section.settings.connect_text != blank %}
+          <p class="cp-connect__text">{{ section.settings.connect_text }}</p>
+        {% endif %}
+      </div>
+
+      <div class="cp-connect__cards">
+        <!-- Instagram card -->
+        {% if section.settings.instagram_url != blank %}
+          <a href="{{ section.settings.instagram_url }}" class="cp-card cp-card--link" target="_blank" rel="noopener noreferrer">
+            <div class="cp-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>
+              </svg>
+            </div>
+            <p class="cp-card__title">Connect on Instagram</p>
+            <p class="cp-card__desc">Follow us for updates, wellness tips &amp; more.</p>
+            <span class="cp-card__btn">Follow Us</span>
+          </a>
+        {% else %}
+          <div class="cp-card">
+            <div class="cp-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>
+              </svg>
+            </div>
+            <p class="cp-card__title">Connect on Instagram</p>
+            <p class="cp-card__desc">Follow us for updates, wellness tips &amp; more.</p>
+          </div>
+        {% endif %}
+
+        <!-- WhatsApp card -->
+        <div class="cp-card">
+          <div class="cp-card__icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.571-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12.001 2C6.478 2 2 6.478 2 12.001c0 2.117.618 4.09 1.68 5.744L2 22l4.393-1.65a9.943 9.943 0 0 0 5.608 1.652h.001c5.522 0 10-4.478 10-10.001C22.002 6.478 17.524 2 12.001 2Zm0 18.199h-.001a8.19 8.19 0 0 1-4.174-1.144l-.3-.178-3.107 1.167 1.187-3.033-.196-.312a8.19 8.19 0 0 1-1.256-4.4c0-4.527 3.686-8.212 8.219-8.212 2.195 0 4.258.857 5.808 2.412a8.163 8.163 0 0 1 2.407 5.812c0 4.527-3.686 8.213-8.219 8.213Z"/>
+            </svg>
+          </div>
+          <p class="cp-card__title">Chat on WhatsApp</p>
+          <p class="cp-card__desc">Message us anytime, we're here to help.</p>
+          {% if section.settings.whatsapp_number != blank %}
+            {%- assign wa_phone = section.settings.whatsapp_number | remove: ' ' | remove: '+' | remove: '-' -%}
+            {%- assign wa_message = section.settings.whatsapp_prefilled_message | url_encode -%}
+            <a
+              href="https://wa.me/{{ wa_phone }}{% if wa_message != blank %}?text={{ wa_message }}{% endif %}"
+              class="cp-card__btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Chat Now</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom: Contact form section -->
+  <div class="cp-form-section">
+    <div class="cp-form-section__inner">
+
+      <!-- Left: info -->
+      <div>
+        {% if section.settings.form_eyebrow != blank %}
+          <p class="cp-info__eyebrow">{{ section.settings.form_eyebrow }}</p>
+        {% endif %}
+        <h2 class="cp-info__heading">
+          {% if section.settings.form_heading_line1 != blank %}
+            <span class="cp-info__heading-line1">{{ section.settings.form_heading_line1 }}</span>
+          {% endif %}
+          {% if section.settings.form_heading_line2 != blank or section.settings.form_heading_accent != blank %}
+            <span class="cp-info__heading-line2">{{ section.settings.form_heading_line2 }} <span class="cp-info__heading-accent">{{ section.settings.form_heading_accent }}</span></span>
+          {% endif %}
+        </h2>
+        {% if section.settings.form_text != blank %}
+          <p class="cp-info__text">{{ section.settings.form_text }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Right: form card -->
+      <div class="cp-form-card">
+        <h3 class="cp-form-card__title">{{ section.settings.form_card_title | default: 'Send Us a Message' }}</h3>
+        <p class="cp-form-card__subtitle">Fill in the details below and we'll get back to you shortly.</p>
+
+        {% form 'contact', id: 'ContactForm' %}
+          {% if form.posted_successfully? %}
+            <div class="cp-form-success">Thanks for reaching out — we'll get back to you soon.</div>
+          {% endif %}
+          {% if form.errors %}
+            <div class="cp-form-errors">
+              {{ form.errors | default_errors }}
+            </div>
+          {% endif %}
+
+          <div class="cp-form-row">
+            <div class="cp-form-field">
+              <label for="ContactFormName">Your Name</label>
+              <input type="text" id="ContactFormName" name="contact[name]" placeholder="e.g. Priya Sharma" required>
+            </div>
+            <div class="cp-form-field">
+              <label for="ContactFormEmail">Email Address</label>
+              <input
+                type="email"
+                id="ContactFormEmail"
+                name="contact[email]"
+                placeholder="you@example.com"
+                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="cp-form-row">
+            <div class="cp-form-field">
+              <label for="ContactFormPhone">Phone Number</label>
+              <input type="tel" id="ContactFormPhone" name="contact[phone]" placeholder="+91 00000 00000" autocomplete="tel">
+            </div>
+            <div class="cp-form-field">
+              <label for="ContactFormSubject">Subject</label>
+              <input type="text" id="ContactFormSubject" name="contact[subject]" placeholder="How can we help?">
+            </div>
+          </div>
+
+          <div class="cp-form-field cp-form-field--full">
+            <label for="ContactFormMessage">Your Message</label>
+            <textarea id="ContactFormMessage" name="contact[body]" placeholder="Tell us a bit more..." required></textarea>
+          </div>
+
+          <button type="submit" class="cp-form-submit">
+            <span>Send Message</span>
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        {% endform %}
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Contact Us Page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Top banner \u2014 Let's Connect"
+    },
+    {
+      "type": "text",
+      "id": "connect_eyebrow",
+      "label": "Eyebrow",
+      "default": "LET'S CONNECT"
+    },
+    {
+      "type": "text",
+      "id": "connect_heading_line1",
+      "label": "Heading line 1",
+      "default": "Talk to Us."
+    },
+    {
+      "type": "text",
+      "id": "connect_heading_line2",
+      "label": "Heading line 2 (italic, gold)",
+      "default": "We're Here for You."
+    },
+    {
+      "type": "textarea",
+      "id": "connect_text",
+      "label": "Description",
+      "default": "Have questions or need guidance? We'd love to hear from you. Reach out to us directly."
+    },
+    {
+      "type": "header",
+      "content": "Bottom section \u2014 Contact form"
+    },
+    {
+      "type": "text",
+      "id": "form_eyebrow",
+      "label": "Eyebrow",
+      "default": "CONTACT US"
+    },
+    {
+      "type": "text",
+      "id": "form_heading_line1",
+      "label": "Heading line 1",
+      "default": "We'd Love to"
+    },
+    {
+      "type": "text",
+      "id": "form_heading_line2",
+      "label": "Heading line 2 (regular part)",
+      "default": "Hear"
+    },
+    {
+      "type": "text",
+      "id": "form_heading_accent",
+      "label": "Heading line 2 (italic, gold part)",
+      "default": "From You."
+    },
+    {
+      "type": "textarea",
+      "id": "form_text",
+      "label": "Description",
+      "default": "Whether you have a question about our products, need help with your order, or just want to say hello, we're here for you."
+    },
+    {
+      "type": "text",
+      "id": "form_card_title",
+      "label": "Form card title",
+      "default": "Send Us a Message"
+    },
+    {
+      "type": "header",
+      "content": "Contact details"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp number",
+      "info": "Used for the WhatsApp cards, icons, and chat links throughout this section.",
+      "default": "+91 90043 77156"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_hours",
+      "label": "WhatsApp availability text",
+      "default": "Mon \u2013 Sat | 10 AM \u2013 7 PM"
+    },
+    {
+      "type": "textarea",
+      "id": "whatsapp_prefilled_message",
+      "label": "WhatsApp pre-filled message (top banner Chat Now button)",
+      "default": "Hi HimaliRock! I have a question."
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact email",
+      "default": "support@himalirock.com"
+    },
+    {
+      "type": "text",
+      "id": "email_response_time",
+      "label": "Email response time text",
+      "default": "We reply within 24 hours"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "header",
+      "content": "Colors \u2014 Top dark banner"
+    },
+    {
+      "type": "color",
+      "id": "dark_bg_color",
+      "label": "Background",
+      "default": "#0D0D0D"
+    },
+    {
+      "type": "color",
+      "id": "dark_heading_color",
+      "label": "Heading text",
+      "default": "#F5F0E6"
+    },
+    {
+      "type": "color",
+      "id": "dark_body_color",
+      "label": "Body text",
+      "default": "#B8B4AB"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Gold accent",
+      "default": "#C9A961"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border",
+      "default": "#2A2A2A"
+    },
+    {
+      "type": "header",
+      "content": "Colors \u2014 Bottom light section"
+    },
+    {
+      "type": "color",
+      "id": "light_bg_color",
+      "label": "Background",
+      "default": "#FAF6EF"
+    },
+    {
+      "type": "color",
+      "id": "light_heading_color",
+      "label": "Heading text",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "light_body_color",
+      "label": "Body text",
+      "default": "#5A5A52"
+    },
+    {
+      "type": "color",
+      "id": "form_bg_color",
+      "label": "Form card background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "Input border",
+      "default": "#E2DDD0"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Us Page"
+    }
+  ]
+}
+{% endschema %}

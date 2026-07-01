@@ -1,0 +1,571 @@
+{%- comment -%}
+  Science Spotlight
+  A premium two-column editorial section pairing a statistic-driven story
+  with a single full-bleed image. Built for the Horizon theme.
+{%- endcomment -%}
+
+{%- liquid
+  assign section_id = 'science-spotlight-' | append: section.id
+  assign anchor_id = section.settings.custom_id | default: 'science-spotlight'
+-%}
+
+{%- style -%}
+  #{{ section_id }} {
+    --ss-bg: {{ section.settings.bg_color }};
+    --ss-heading-color: {{ section.settings.heading_color }};
+    --ss-gold: {{ section.settings.gold_color }};
+    --ss-body-color: {{ section.settings.body_color }};
+    --ss-stat-number-color: {{ section.settings.stat_number_color }};
+    --ss-stat-label-color: {{ section.settings.stat_label_color }};
+    --ss-divider-color: {{ section.settings.divider_color }};
+    --ss-link-color: {{ section.settings.link_color }};
+    --ss-padding-top: {{ section.settings.padding_top }}px;
+    --ss-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --ss-content-width: {{ section.settings.section_width }}px;
+    --ss-content-gap: {{ section.settings.content_gap }}px;
+    --ss-image-radius: {{ section.settings.image_radius }}px;
+
+    background-color: var(--ss-bg);
+    color: var(--ss-body-color);
+    padding-top: var(--ss-padding-top);
+    padding-bottom: var(--ss-padding-bottom);
+
+    /* Keeps the section clear of a fixed/sticky header when jumped to via anchor link */
+    scroll-margin-top: var(--header-height, 96px);
+  }
+
+  #{{ section_id }} .ss-container {
+    max-width: var(--ss-content-width);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  #{{ section_id }} .ss-grid {
+    display: grid;
+    grid-template-columns: 45fr 55fr;
+    align-items: stretch;
+    gap: var(--ss-content-gap);
+  }
+
+  #{{ section_id }} .ss-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.75rem;
+  }
+
+  #{{ section_id }} .ss-eyebrow {
+    font-family: var(--font-body--family, sans-serif);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ss-gold);
+    margin: 0;
+  }
+
+  #{{ section_id }} .ss-heading {
+    font-family: var(--font-heading--family, serif);
+    color: var(--ss-heading-color);
+    font-size: clamp(2.25rem, 3.5vw, 3.5rem);
+    line-height: 1.1;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  #{{ section_id }} .ss-heading-line-2 {
+    display: block;
+    font-style: italic;
+    color: var(--ss-gold);
+  }
+
+  #{{ section_id }} .ss-description {
+    font-family: var(--font-body--family, sans-serif);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--ss-body-color);
+    max-width: 38rem;
+    margin: 0;
+  }
+
+  #{{ section_id }} .ss-stats {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-block: 0.5rem;
+  }
+
+  #{{ section_id }} .ss-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-inline: 1.75rem;
+  }
+
+  #{{ section_id }} .ss-stat:first-child {
+    padding-inline-start: 0;
+  }
+
+  #{{ section_id }} .ss-stat + .ss-stat {
+    border-inline-start: 1px solid var(--ss-divider-color);
+  }
+
+  #{{ section_id }} .ss-stat-number {
+    font-family: var(--font-heading--family, serif);
+    color: var(--ss-stat-number-color);
+    font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  #{{ section_id }} .ss-stat-label {
+    font-family: var(--font-body--family, sans-serif);
+    color: var(--ss-stat-label-color);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  #{{ section_id }} .ss-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: fit-content;
+    font-family: var(--font-body--family, sans-serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ss-link-color);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease, opacity 0.3s ease;
+  }
+
+  #{{ section_id }} .ss-link:hover {
+    border-color: var(--ss-link-color);
+    opacity: 0.85;
+  }
+
+  #{{ section_id }} .ss-link-arrow {
+    transition: transform 0.3s ease;
+  }
+
+  #{{ section_id }} .ss-link:hover .ss-link-arrow {
+    transform: translateX(4px);
+  }
+
+  #{{ section_id }} .ss-media {
+    position: relative;
+    height: 100%;
+    min-height: 22rem;
+    overflow: hidden;
+    border-radius: var(--ss-image-radius);
+  }
+
+  #{{ section_id }} .ss-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--ss-image-radius);
+  }
+
+  #{{ section_id }} .ss-media-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 22rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(255 255 255 / 0.04);
+    border-radius: var(--ss-image-radius);
+  }
+
+  #{{ section_id }} .ss-media-placeholder svg {
+    width: 40%;
+    opacity: 0.3;
+  }
+
+  @media screen and (max-width: 768px) {
+    #{{ section_id }} {
+      padding-top: clamp(2.5rem, 8vw, var(--ss-padding-top));
+      padding-bottom: clamp(2.5rem, 8vw, var(--ss-padding-bottom));
+    }
+
+    #{{ section_id }} .ss-grid {
+      grid-template-columns: 1fr;
+      gap: clamp(1.5rem, 5vw, var(--ss-content-gap));
+    }
+
+    #{{ section_id }} .ss-content {
+      align-items: center;
+      text-align: center;
+      order: 2;
+      gap: 1.1rem;
+    }
+
+    #{{ section_id }} .ss-media,
+    #{{ section_id }} .ss-media-placeholder {
+      order: 1;
+      min-height: 14rem;
+      max-height: 20rem;
+    }
+
+    #{{ section_id }} .ss-heading {
+      font-size: clamp(1.75rem, 7vw, 2.25rem);
+    }
+
+    #{{ section_id }} .ss-description {
+      max-width: none;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    #{{ section_id }} .ss-stats {
+      width: 100%;
+      max-width: 26rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      justify-items: center;
+      text-align: center;
+      margin-block: 0.25rem;
+    }
+
+    #{{ section_id }} .ss-stat {
+      align-items: center;
+      padding-inline: 0.75rem;
+      gap: 0.2rem;
+    }
+
+    #{{ section_id }} .ss-stat:first-child {
+      padding-inline-start: 0.75rem;
+    }
+
+    #{{ section_id }} .ss-stat-number {
+      font-size: 1.5rem;
+    }
+
+    #{{ section_id }} .ss-link {
+      margin-inline: auto;
+    }
+  }
+{%- endstyle -%}
+
+{%- comment -%}
+  anchor_id gives header/menu links a stable target: href="{{ routes.root_url }}#{{ anchor_id }}"
+  section_id remains on the <section> for scoped styling; the anchor id sits on a zero-height
+  marker just above it so scroll-margin-top math stays simple even if section_id changes.
+{%- endcomment -%}
+<section id="{{ section_id }}" data-anchor-id="{{ anchor_id }}" class="ss-section">
+  <span id="{{ anchor_id }}" class="ss-anchor" aria-hidden="true" style="position: relative; display: block; top: calc(var(--header-height, 96px) * -1); visibility: hidden;"></span>
+  <div class="ss-container">
+    <div class="ss-grid">
+      <div class="ss-content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="ss-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading_line_1 != blank or section.settings.heading_line_2 != blank -%}
+          <h2 class="ss-heading">
+            {%- if section.settings.heading_line_1 != blank -%}
+              {{ section.settings.heading_line_1 }}
+            {%- endif -%}
+            {%- if section.settings.heading_line_2 != blank -%}
+              <span class="ss-heading-line-2">{{ section.settings.heading_line_2 }}</span>
+            {%- endif -%}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <div class="ss-description">{{ section.settings.description }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.stat_1_number != blank or section.settings.stat_2_number != blank or section.settings.stat_3_number != blank -%}
+          <div class="ss-stats">
+            {%- if section.settings.stat_1_number != blank -%}
+              <div class="ss-stat">
+                <span class="ss-stat-number">{{ section.settings.stat_1_number }}</span>
+                <span class="ss-stat-label">{{ section.settings.stat_1_label }}</span>
+              </div>
+            {%- endif -%}
+            {%- if section.settings.stat_2_number != blank -%}
+              <div class="ss-stat">
+                <span class="ss-stat-number">{{ section.settings.stat_2_number }}</span>
+                <span class="ss-stat-label">{{ section.settings.stat_2_label }}</span>
+              </div>
+            {%- endif -%}
+            {%- if section.settings.stat_3_number != blank -%}
+              <div class="ss-stat">
+                <span class="ss-stat-number">{{ section.settings.stat_3_number }}</span>
+                <span class="ss-stat-label">{{ section.settings.stat_3_label }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.link_text != blank and section.settings.link_url != blank -%}
+          <a href="{{ section.settings.link_url }}" class="ss-link">
+            <span>{{ section.settings.link_text }}</span>
+            <span class="ss-link-arrow" aria-hidden="true">→</span>
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="ss-media">
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 1600 }}"
+            srcset="
+              {{ section.settings.image | image_url: width: 600 }} 600w,
+              {{ section.settings.image | image_url: width: 900 }} 900w,
+              {{ section.settings.image | image_url: width: 1200 }} 1200w,
+              {{ section.settings.image | image_url: width: 1600 }} 1600w
+            "
+            sizes="(max-width: 768px) 100vw, 55vw"
+            alt="{{ section.settings.image.alt | default: section.settings.heading_line_1 | escape }}"
+            width="{{ section.settings.image.width }}"
+            height="{{ section.settings.image.height }}"
+            loading="lazy"
+          >
+        {%- else -%}
+          <div class="ss-media-placeholder">
+            {{ 'image' | placeholder_svg_tag }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Smooth-scrolls to this section when a link on the SAME page points to
+  // #{{ anchor_id }}. If the header link lives on other pages/templates,
+  // the browser's native hash navigation + scroll-margin-top handles it,
+  // and this listener still smooths it out once the page has settled.
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.location.hash === '#{{ anchor_id }}') {
+      var target = document.getElementById('{{ anchor_id }}');
+      if (target) {
+        setTimeout(function () {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Science Spotlight",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Science"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Fulvic acid"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2 (italic, gold)",
+      "default": "is the carrier."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Sourced from a single high-altitude deposit, refined through a 30-day traditional process to preserve every trace compound.</p>"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_number",
+      "label": "Statistic 1 number",
+      "default": "78%"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Statistic 1 label",
+      "default": "Fulvic Acid"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_number",
+      "label": "Statistic 2 number",
+      "default": "84+"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Statistic 2 label",
+      "default": "Trace Minerals"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_number",
+      "label": "Statistic 3 number",
+      "default": "16k"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Statistic 3 label",
+      "default": "Ft Altitude"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text",
+      "default": "Read the research"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Anchor link"
+    },
+    {
+      "type": "text",
+      "id": "custom_id",
+      "label": "Anchor ID",
+      "info": "Used for jump links, e.g. a header nav item linking to #science-spotlight. Letters, numbers, hyphens only, no spaces.",
+      "default": "science-spotlight"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#141414"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#F5F0E6"
+    },
+    {
+      "type": "color",
+      "id": "gold_color",
+      "label": "Gold accent color",
+      "default": "#C8A86B"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body text color",
+      "default": "#C9C5BD"
+    },
+    {
+      "type": "color",
+      "id": "stat_number_color",
+      "label": "Statistic number color",
+      "default": "#F5F0E6"
+    },
+    {
+      "type": "color",
+      "id": "stat_label_color",
+      "label": "Statistic label color",
+      "default": "#9A958C"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider color",
+      "default": "#3A3A3A"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link color",
+      "default": "#C8A86B"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "label": "Section width",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "content_gap",
+      "label": "Content gap",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image border radius",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Science Spotlight"
+    }
+  ]
+}
+{% endschema %}

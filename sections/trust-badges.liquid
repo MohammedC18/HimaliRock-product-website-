@@ -1,0 +1,697 @@
+{%- liquid
+  assign s = section.settings
+  assign anchor_id = s.custom_id | default: 'benefits'
+-%}
+
+{%- comment -%}
+  anchor_id gives header/menu links a stable target: href="{{ routes.root_url }}#{{ anchor_id }}"
+  The marker span sits just above the section so scroll-margin-top math stays simple
+  even if section.id changes.
+{%- endcomment -%}
+<section id="benefits-{{ section.id }}" data-anchor-id="{{ anchor_id }}" class="bn-section">
+  <span id="{{ anchor_id }}" class="bn-anchor" aria-hidden="true" style="position: relative; display: block; top: calc(var(--header-height, 96px) * -1); visibility: hidden;"></span>
+  <div class="bn-inner">
+
+    {% if s.show_top_icon %}
+      <div class="bn-top-icon">
+        <svg viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 36L16 14l8 11 6-8 10 8 6-9 14 20H2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    {% endif %}
+
+    {% if s.heading_line1 != blank or s.heading_line2_dark != blank or s.heading_line2_accent != blank %}
+      <h2 class="bn-heading">
+        {% if s.heading_line1 != blank %}
+          <span class="bn-heading__line1">{{ s.heading_line1 }}</span>
+        {% endif %}
+        <span class="bn-heading__line2">
+          {% if s.heading_line2_dark != blank %}
+            <span class="bn-heading__dark">{{ s.heading_line2_dark }}</span>
+          {% endif %}
+          {% if s.heading_line2_accent != blank %}
+            <span class="bn-heading__accent">{{ s.heading_line2_accent }}</span>
+          {% endif %}
+        </span>
+      </h2>
+    {% endif %}
+
+    {% if s.show_divider %}
+      <div class="bn-divider">
+        <span class="bn-divider__line"></span>
+        <svg class="bn-divider__icon" viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 18L9 6l5 6 3-4 5 4 3-5 6 11H1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="bn-divider__line"></span>
+      </div>
+    {% endif %}
+
+    <div class="bn-grid">
+
+      <!-- Badge 1 -->
+      <div class="bn-item">
+        <div class="bn-circle">
+          {% if s.badge_1_image != blank %}
+            <img src="{{ s.badge_1_image | image_url: width: 120 }}" alt="{{ s.badge_1_top }}" loading="lazy" width="52" height="52">
+          {% else %}
+            <svg class="bn-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 46l10-9c1-1 2.5-1 3.4.2l2 2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 46l10-16 7 10 5-7 8 6 7-9 6 16H9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M40 14l7-9 8 15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M47 5v14M47 5l-4 5M47 5l4 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          {% endif %}
+        </div>
+        <span class="bn-dot"></span>
+        <p class="bn-headline">
+          {% if s.badge_1_top != blank %}<span class="bn-headline__dark">{{ s.badge_1_top }}</span>{% endif %}
+          {% if s.badge_1_bottom != blank %}<span class="bn-headline__accent">{{ s.badge_1_bottom }}</span>{% endif %}
+        </p>
+        {% if s.badge_1_desc != blank %}
+          <p class="bn-desc">{{ s.badge_1_desc }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Badge 2 -->
+      <div class="bn-item">
+        <div class="bn-circle">
+          {% if s.badge_2_image != blank %}
+            <img src="{{ s.badge_2_image | image_url: width: 120 }}" alt="{{ s.badge_2_top }}" loading="lazy" width="52" height="52">
+          {% else %}
+            <svg class="bn-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 8l16 6v13c0 12-7 19-16 23-9-4-16-11-16-23V14l16-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M23.5 31.5l6 6 11-12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          {% endif %}
+        </div>
+        <span class="bn-dot"></span>
+        <p class="bn-headline">
+          {% if s.badge_2_top != blank %}<span class="bn-headline__dark">{{ s.badge_2_top }}</span>{% endif %}
+          {% if s.badge_2_bottom != blank %}<span class="bn-headline__accent">{{ s.badge_2_bottom }}</span>{% endif %}
+        </p>
+        {% if s.badge_2_desc != blank %}
+          <p class="bn-desc">{{ s.badge_2_desc }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Badge 3 -->
+      <div class="bn-item">
+        <div class="bn-circle">
+          {% if s.badge_3_image != blank %}
+            <img src="{{ s.badge_3_image | image_url: width: 120 }}" alt="{{ s.badge_3_top }}" loading="lazy" width="52" height="52">
+          {% else %}
+            <svg class="bn-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 10c6.5 8.5 13 16.4 13 23.2C45 41.4 39.3 47 32 47s-13-5.6-13-13.8C19 26.4 25.5 18.5 32 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M25 37c0 3.6 2.8 6.5 6.4 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M18 45c3-.5 5.5.5 7 3-3 1-6 .5-8-1.5-1.4-1.4-1.6-3.6-1-5.5 2 .3 3.8 1.3 5 3.5-1.6-2.2-2-4.8-1-7.5 2.4 1.2 4 3 4.5 6" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+            </svg>
+          {% endif %}
+        </div>
+        <span class="bn-dot"></span>
+        <p class="bn-headline">
+          {% if s.badge_3_top != blank %}<span class="bn-headline__dark">{{ s.badge_3_top }}</span>{% endif %}
+          {% if s.badge_3_bottom != blank %}<span class="bn-headline__accent">{{ s.badge_3_bottom }}</span>{% endif %}
+        </p>
+        {% if s.badge_3_desc != blank %}
+          <p class="bn-desc">{{ s.badge_3_desc }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Badge 4 -->
+      <div class="bn-item">
+        <div class="bn-circle">
+          {% if s.badge_4_image != blank %}
+            <img src="{{ s.badge_4_image | image_url: width: 120 }}" alt="{{ s.badge_4_top }}" loading="lazy" width="52" height="52">
+          {% else %}
+            <svg class="bn-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(30 32 32)" stroke="currentColor" stroke-width="1.6"/>
+              <ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(-30 32 32)" stroke="currentColor" stroke-width="1.6"/>
+              <ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(90 32 32)" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="32" cy="32" r="5" fill="currentColor"/>
+              <circle cx="32" cy="10" r="2.2" fill="currentColor"/>
+              <circle cx="14" cy="42" r="2.2" fill="currentColor"/>
+              <circle cx="50" cy="42" r="2.2" fill="currentColor"/>
+            </svg>
+          {% endif %}
+        </div>
+        <span class="bn-dot"></span>
+        <p class="bn-headline">
+          {% if s.badge_4_top != blank %}<span class="bn-headline__dark">{{ s.badge_4_top }}</span>{% endif %}
+          {% if s.badge_4_bottom != blank %}<span class="bn-headline__accent">{{ s.badge_4_bottom }}</span>{% endif %}
+        </p>
+        {% if s.badge_4_desc != blank %}
+          <p class="bn-desc">{{ s.badge_4_desc }}</p>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  // Smooth-scrolls to this section when a link on the SAME page points to
+  // #{{ anchor_id }}. If the header link lives on other pages/templates,
+  // native hash navigation + scroll-margin-top handles it, and this listener
+  // still smooths it out once the page has settled.
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.location.hash === '#{{ anchor_id }}') {
+      var target = document.getElementById('{{ anchor_id }}');
+      if (target) {
+        setTimeout(function () {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      }
+    }
+  });
+</script>
+
+{% style %}
+  #benefits-{{ section.id }} {
+    background-color: {{ s.bg_color }};
+    padding-top: {{ s.padding_top_desktop }}px;
+    padding-bottom: {{ s.padding_bottom_desktop }}px;
+    padding-left: 24px;
+    padding-right: 24px;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    box-sizing: border-box;
+    scroll-margin-top: var(--header-height, 96px);
+  }
+
+  #benefits-{{ section.id }} .bn-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  #benefits-{{ section.id }} .bn-top-icon {
+    width: 40px;
+    height: 26px;
+    margin: 0 auto {{ s.spacing_scale | times: 12 | round }}px;
+    color: {{ s.accent_color }};
+  }
+
+  #benefits-{{ section.id }} .bn-top-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  #benefits-{{ section.id }} .bn-heading {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    line-height: 1.16;
+    margin: 0 0 {{ s.spacing_scale | times: 16 | round }}px;
+  }
+
+  #benefits-{{ section.id }} .bn-heading__line1,
+  #benefits-{{ section.id }} .bn-heading__dark {
+    color: {{ s.heading_dark_color }};
+    font-size: 38px;
+  }
+
+  #benefits-{{ section.id }} .bn-heading__line2 {
+    display: block;
+  }
+
+  #benefits-{{ section.id }} .bn-heading__accent {
+    color: {{ s.accent_color }};
+    font-style: italic;
+    font-size: 38px;
+    margin-left: 10px;
+  }
+
+  #benefits-{{ section.id }} .bn-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: {{ s.spacing_scale | times: 40 | round }}px;
+  }
+
+  #benefits-{{ section.id }} .bn-divider__line {
+    width: 90px;
+    height: 1px;
+    background-color: {{ s.accent_color }};
+    opacity: 0.5;
+  }
+
+  #benefits-{{ section.id }} .bn-divider__icon {
+    width: 24px;
+    height: 15px;
+    color: {{ s.accent_color }};
+  }
+
+  #benefits-{{ section.id }} .bn-grid {
+    display: grid;
+    grid-template-columns: repeat({{ s.columns_desktop }}, 1fr);
+    row-gap: {{ s.spacing_scale | times: 36 | round }}px;
+    column-gap: 40px;
+  }
+
+  #benefits-{{ section.id }} .bn-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  #benefits-{{ section.id }} .bn-circle {
+    width: {{ s.circle_size_desktop }}px;
+    height: {{ s.circle_size_desktop }}px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, {{ s.circle_bg_light }}, {{ s.circle_bg_dark }});
+    border: 1px solid {{ s.circle_border_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: {{ s.accent_color }};
+    margin-bottom: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  #benefits-{{ section.id }} .bn-item:hover .bn-circle {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.1);
+  }
+
+  #benefits-{{ section.id }} .bn-icon {
+    width: 40%;
+    height: 40%;
+  }
+
+  #benefits-{{ section.id }} .bn-circle img {
+    width: 42%;
+    height: 42%;
+    object-fit: contain;
+  }
+
+  #benefits-{{ section.id }} .bn-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: {{ s.accent_color }};
+    opacity: 0.7;
+    margin-bottom: 9px;
+  }
+
+  #benefits-{{ section.id }} .bn-headline {
+    margin: 0 0 8px;
+    line-height: 1.35;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  #benefits-{{ section.id }} .bn-headline__dark,
+  #benefits-{{ section.id }} .bn-headline__accent {
+    display: block;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  #benefits-{{ section.id }} .bn-headline__dark {
+    color: {{ s.headline_dark_color }};
+  }
+
+  #benefits-{{ section.id }} .bn-headline__accent {
+    color: {{ s.accent_color }};
+    font-style: italic;
+  }
+
+  #benefits-{{ section.id }} .bn-desc {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    color: {{ s.desc_color }};
+    line-height: 1.5;
+    margin: 0;
+    max-width: 24ch;
+  }
+
+  @media (max-width: 989px) {
+    #benefits-{{ section.id }} {
+      padding-top: {{ s.padding_top_mobile }}px;
+      padding-bottom: {{ s.padding_bottom_mobile }}px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    #benefits-{{ section.id }} .bn-heading__line1,
+    #benefits-{{ section.id }} .bn-heading__dark,
+    #benefits-{{ section.id }} .bn-heading__accent {
+      font-size: 26px;
+    }
+
+    #benefits-{{ section.id }} .bn-heading {
+      margin-bottom: {{ s.spacing_scale | times: 10 | round }}px;
+    }
+
+    #benefits-{{ section.id }} .bn-divider {
+      margin-bottom: {{ s.spacing_scale | times: 24 | round }}px;
+    }
+
+    #benefits-{{ section.id }} .bn-divider__line {
+      width: 40px;
+    }
+
+    #benefits-{{ section.id }} .bn-grid {
+      grid-template-columns: repeat({{ s.columns_mobile }}, 1fr);
+      row-gap: {{ s.spacing_scale | times: 24 | round }}px;
+      column-gap: 20px;
+    }
+
+    #benefits-{{ section.id }} .bn-circle {
+      width: {{ s.circle_size_mobile }}px;
+      height: {{ s.circle_size_mobile }}px;
+      margin-bottom: 8px;
+    }
+
+    #benefits-{{ section.id }} .bn-headline__dark,
+    #benefits-{{ section.id }} .bn-headline__accent {
+      font-size: 15px;
+    }
+
+    #benefits-{{ section.id }} .bn-desc {
+      font-size: 12.5px;
+      max-width: 18ch;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Benefits Showcase",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Anchor link"
+    },
+    {
+      "type": "text",
+      "id": "custom_id",
+      "label": "Anchor ID",
+      "info": "Used for jump links, e.g. a header nav item linking to #benefits. Letters, numbers, hyphens only, no spaces.",
+      "default": "benefits"
+    },
+    {
+      "type": "header",
+      "content": "Section height / spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Top padding — Desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Bottom padding — Desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding — Mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding — Mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "spacing_scale",
+      "label": "Internal spacing scale (heading/grid gaps)",
+      "min": 0.4,
+      "max": 1.5,
+      "step": 0.1,
+      "default": 0.7
+    },
+    {
+      "type": "range",
+      "id": "circle_size_desktop",
+      "label": "Icon circle size — Desktop",
+      "min": 60,
+      "max": 140,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "circle_size_mobile",
+      "label": "Icon circle size — Mobile",
+      "min": 40,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "header",
+      "content": "Top icon & heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_top_icon",
+      "label": "Show mountain icon above heading",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading_line1",
+      "label": "Heading line 1",
+      "default": "Benefits of"
+    },
+    {
+      "type": "text",
+      "id": "heading_line2_dark",
+      "label": "Heading line 2 — dark part",
+      "default": "Himalirock"
+    },
+    {
+      "type": "text",
+      "id": "heading_line2_accent",
+      "label": "Heading line 2 — accent italic part",
+      "default": "Shilajit Gold"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "Show divider with mountain icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columns — Desktop",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns — Mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Badge 1"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_top",
+      "label": "Line 1 (dark)",
+      "default": "Sourced Above"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_bottom",
+      "label": "Line 2 (accent)",
+      "default": "16,000 ft"
+    },
+    {
+      "type": "textarea",
+      "id": "badge_1_desc",
+      "label": "Description",
+      "default": "From the highest altitudes for unmatched purity."
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_1_image",
+      "label": "Custom icon (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Badge 2"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_top",
+      "label": "Line 1 (dark)",
+      "default": "Third-Party"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_bottom",
+      "label": "Line 2 (accent)",
+      "default": "Lab Tested"
+    },
+    {
+      "type": "textarea",
+      "id": "badge_2_desc",
+      "label": "Description",
+      "default": "Rigorous testing for purity, safety & potency."
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_2_image",
+      "label": "Custom icon (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Badge 3"
+    },
+    {
+      "type": "text",
+      "id": "badge_3_top",
+      "label": "Line 1 (dark)",
+      "default": "Solvent-Free"
+    },
+    {
+      "type": "text",
+      "id": "badge_3_bottom",
+      "label": "Line 2 (accent)",
+      "default": "Purification"
+    },
+    {
+      "type": "textarea",
+      "id": "badge_3_desc",
+      "label": "Description",
+      "default": "Pure & natural extract, free from harmful chemicals."
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_3_image",
+      "label": "Custom icon (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Badge 4"
+    },
+    {
+      "type": "text",
+      "id": "badge_4_top",
+      "label": "Line 1 (dark)",
+      "default": "84+ Trace"
+    },
+    {
+      "type": "text",
+      "id": "badge_4_bottom",
+      "label": "Line 2 (accent)",
+      "default": "Minerals"
+    },
+    {
+      "type": "textarea",
+      "id": "badge_4_desc",
+      "label": "Description",
+      "default": "Rich in essential minerals your body craves."
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_4_image",
+      "label": "Custom icon (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section background",
+      "default": "#FBEFE1"
+    },
+    {
+      "type": "color",
+      "id": "heading_dark_color",
+      "label": "Heading dark color",
+      "default": "#1B3A2F"
+    },
+    {
+      "type": "color",
+      "id": "headline_dark_color",
+      "label": "Badge headline dark color",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color (gold)",
+      "default": "#B8862E"
+    },
+    {
+      "type": "color",
+      "id": "desc_color",
+      "label": "Description text color",
+      "default": "#4A4A45"
+    },
+    {
+      "type": "color",
+      "id": "circle_bg_light",
+      "label": "Circle gradient — light",
+      "default": "#FDF6EA"
+    },
+    {
+      "type": "color",
+      "id": "circle_bg_dark",
+      "label": "Circle gradient — dark",
+      "default": "#F3DFC0"
+    },
+    {
+      "type": "color",
+      "id": "circle_border_color",
+      "label": "Circle border",
+      "default": "#EAD3A6"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Benefits Showcase"
+    }
+  ]
+}
+{% endschema %}

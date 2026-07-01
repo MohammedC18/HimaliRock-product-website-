@@ -1,0 +1,86 @@
+{% layout 'theme' %}
+
+{{ 'customer-account.css' | asset_url | stylesheet_tag }}
+
+<div class="customer-auth-page">
+  <div class="customer-auth-shell">
+
+    <div class="customer-auth-brand">
+      <div class="customer-auth-brand-mark">HR</div>
+      <h2 class="customer-auth-brand-title">Join<br>{{ shop.name }}</h2>
+      <p class="customer-auth-brand-text">Create your account to check out faster, track every order, and keep a record of everything you love.</p>
+      <ul class="customer-auth-brand-list">
+        <li>Faster checkout, every time</li>
+        <li>One place for orders &amp; addresses</li>
+        <li>Members-only updates</li>
+      </ul>
+    </div>
+
+    <div class="customer-auth-card">
+      <h1 class="customer-auth-title">Create Account</h1>
+      <p class="customer-auth-subtitle">A few details and you're in.</p>
+
+      {% form 'create_customer' %}
+        {% if form.errors %}
+          <div class="form-error">{{ form.errors | default_errors }}</div>
+        {% endif %}
+
+        <div class="customer-auth-row">
+          <div>
+            <label for="FirstName">First Name</label>
+            <input type="text" name="customer[first_name]" id="FirstName" placeholder="First name" required autocomplete="given-name">
+          </div>
+          <div>
+            <label for="LastName">Last Name</label>
+            <input type="text" name="customer[last_name]" id="LastName" placeholder="Last name" required autocomplete="family-name">
+          </div>
+        </div>
+
+        <label for="Email">Email</label>
+        <input type="email" name="customer[email]" id="Email" placeholder="you@example.com" required autocomplete="email">
+
+        <!-- Native Shopify customer field, no metafield setup required -->
+        <label for="Phone">Mobile Number</label>
+        <input type="tel" name="customer[phone]" id="Phone" placeholder="+91 00000 00000" required autocomplete="tel">
+
+        <label for="CreatePassword">Password</label>
+        <input type="password" name="customer[password]" id="CreatePassword" placeholder="••••••••" required autocomplete="new-password">
+
+        <label for="CreatePasswordConfirm">Confirm Password</label>
+        <input type="password" name="customer[password_confirmation]" id="CreatePasswordConfirm" placeholder="••••••••" required autocomplete="new-password">
+
+        <label class="customer-auth-checkbox">
+          <input type="checkbox" id="AgreeTerms" required>
+          <span>
+            I agree to the
+            <a href="{{ pages.terms-of-service.url | default: '/pages/terms-of-service' }}" target="_blank" rel="noopener">Terms</a>
+            &amp;
+            <a href="{{ pages.privacy-policy.url | default: '/pages/privacy-policy' }}" target="_blank" rel="noopener">Privacy Policy</a>
+          </span>
+        </label>
+
+        <button type="submit" class="account-popup-btn account-popup-btn--primary" id="CreateAccountSubmit">Create Account</button>
+      {% endform %}
+
+      <p class="customer-auth-switch">Already have an account? <a href="{{ routes.account_login_url }}">Login</a></p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Client-side gate: block submit until the Terms checkbox is checked.
+  // The checkbox itself isn't sent to Shopify (Shopify's customer form has no native
+  // "terms accepted" field) — this is a UX guard, not a stored record.
+  document.addEventListener('DOMContentLoaded', function () {
+    var checkbox = document.getElementById('AgreeTerms');
+    var submitBtn = document.getElementById('CreateAccountSubmit');
+    if (!checkbox || !submitBtn) return;
+    submitBtn.addEventListener('click', function (e) {
+      if (!checkbox.checked) {
+        e.preventDefault();
+        alert('Please agree to the Terms & Privacy Policy to continue.');
+      }
+    });
+  });
+</script>

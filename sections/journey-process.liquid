@@ -1,0 +1,610 @@
+{%- comment -%}
+  The Journey — editorial two-column hero with a vertical process timeline.
+  Left: heading + large portrait image. Right: vertical timeline built from
+  "Journey Step" blocks (merchant-addable, reorderable, unlimited).
+{%- endcomment -%}
+
+{%- liquid
+  assign section_id = section.id
+  assign s = section.settings
+  assign step_blocks = section.blocks | where: 'type', 'journey_step'
+-%}
+
+<section
+  id="journey-{{ section_id }}"
+  class="journey-section{% if s.section_width == 'full' %} journey-section--full{% endif %}"
+  data-journey-section
+>
+  <div class="journey-section__inner">
+    <div class="journey-section__grid">
+
+      <!-- LEFT: Heading + image -->
+      <div class="journey-section__left" data-journey-fade>
+        <h2 class="journey-section__heading">
+          {% if s.heading_line1 != blank %}
+            <span class="journey-section__heading-line1">{{ s.heading_line1 }}</span>
+          {% endif %}
+          {% if s.heading_line2 != blank %}
+            <span class="journey-section__heading-line2">{{ s.heading_line2 }}</span>
+          {% endif %}
+        </h2>
+
+        <div class="journey-section__media">
+          {% if s.video != blank %}
+            {{
+              s.video
+              | video_tag:
+                image_size: '1200x',
+                autoplay: true,
+                loop: true,
+                muted: true,
+                controls: false,
+                preload: 'metadata',
+                poster: s.video_poster,
+                class: 'journey-section__video'
+            }}
+          {% elsif s.video_poster != blank %}
+            <img
+              src="{{ s.video_poster | image_url: width: 1200 }}"
+              srcset="
+                {{ s.video_poster | image_url: width: 600 }} 600w,
+                {{ s.video_poster | image_url: width: 900 }} 900w,
+                {{ s.video_poster | image_url: width: 1200 }} 1200w,
+                {{ s.video_poster | image_url: width: 1600 }} 1600w
+              "
+              sizes="(max-width: 749px) 100vw, 45vw"
+              alt="{{ s.video_poster.alt | default: s.heading_line1 }}"
+              loading="lazy"
+              width="{{ s.video_poster.width }}"
+              height="{{ s.video_poster.height }}"
+              class="journey-section__video"
+            >
+          {% else %}
+            <div class="journey-section__video journey-section__video--placeholder">
+              {{ 'image' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+
+          {% if s.video != blank %}
+            <button
+              type="button"
+              class="journey-section__mute-toggle"
+              data-journey-mute-toggle
+              aria-pressed="true"
+              aria-label="Unmute video"
+            >
+              <svg class="journey-section__mute-icon journey-section__mute-icon--muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <svg class="journey-section__mute-icon journey-section__mute-icon--unmuted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </button>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- RIGHT: Vertical process timeline -->
+      <div class="journey-section__right">
+        {% if step_blocks.size > 0 %}
+          <ol class="journey-timeline">
+            {% for block in step_blocks %}
+              {% liquid
+                assign step_number = block.settings.step_number
+                assign step_title = block.settings.step_title
+                assign step_description = block.settings.step_description
+              %}
+              <li class="journey-timeline__row" data-journey-fade {{ block.shopify_attributes }}>
+                <div class="journey-timeline__number">
+                  {%- if step_number != blank -%}
+                    {{ step_number }}
+                  {%- else -%}
+                    {{ forloop.index | prepend: '00' | slice: -2, 2 }}
+                  {%- endif -%}
+                </div>
+                <div class="journey-timeline__content">
+                  {% if step_title != blank %}
+                    <h3 class="journey-timeline__title">{{ step_title }}</h3>
+                  {% endif %}
+                  {% if step_description != blank %}
+                    <p class="journey-timeline__description">{{ step_description }}</p>
+                  {% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% style %}
+  #shopify-section-{{ section_id }} {
+    background-color: {{ s.bg_color }};
+  }
+
+  #journey-{{ section_id }} {
+    --journey-bg: {{ s.bg_color }};
+    --journey-heading: {{ s.heading_color }};
+    --journey-italic: {{ s.italic_color }};
+    --journey-body: {{ s.body_color }};
+    --journey-divider: {{ s.divider_color }};
+    --journey-gap: {{ s.column_gap }}px;
+    --journey-radius: {{ s.image_radius }}px;
+    --journey-video-ratio: {{ s.video_aspect_ratio | default: '4 / 5.4' }};
+
+    background-color: var(--journey-bg);
+    padding-top: {{ s.padding_top }}px;
+    padding-bottom: {{ s.padding_bottom }}px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  #journey-{{ section_id }} .journey-section__inner {
+    max-width: {% if s.section_width == 'full' %}100%{% else %}1400px{% endif %};
+    margin: 0 auto;
+    padding: 0 {% if s.section_width == 'full' %}0{% else %}32px{% endif %};
+  }
+
+  #journey-{{ section_id }} .journey-section__grid {
+    display: grid;
+    grid-template-columns: 45fr 55fr;
+    gap: var(--journey-gap);
+    align-items: center;
+  }
+
+  /* ---------- Left: heading + image ---------- */
+  #journey-{{ section_id }} .journey-section__left {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #journey-{{ section_id }} .journey-section__heading {
+    font-family: var(--font-heading-family, Georgia, 'Times New Roman', serif);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0 0 40px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #journey-{{ section_id }} .journey-section__heading-line1 {
+    font-size: 72px;
+    color: var(--journey-heading);
+  }
+
+  #journey-{{ section_id }} .journey-section__heading-line2 {
+    font-size: 72px;
+    font-style: italic;
+    color: var(--journey-italic);
+  }
+
+  #journey-{{ section_id }} .journey-section__media {
+    width: 100%;
+    position: relative;
+  }
+
+  #journey-{{ section_id }} .journey-section__video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--journey-video-ratio);
+    object-fit: cover;
+    display: block;
+    border-radius: var(--journey-radius);
+    background-color: rgba(0, 0, 0, 0.15);
+  }
+
+  #journey-{{ section_id }} .journey-section__video--placeholder {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  #journey-{{ section_id }} .journey-section__mute-toggle {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background 200ms ease, opacity 200ms ease;
+  }
+
+  #journey-{{ section_id }} .journey-section__mute-toggle:hover {
+    background: rgba(0, 0, 0, 0.65);
+  }
+
+  #journey-{{ section_id }} .journey-section__mute-icon {
+    display: none;
+  }
+
+  #journey-{{ section_id }} .journey-section__mute-toggle[aria-pressed="true"] .journey-section__mute-icon--muted {
+    display: block;
+  }
+
+  #journey-{{ section_id }} .journey-section__mute-toggle[aria-pressed="false"] .journey-section__mute-icon--unmuted {
+    display: block;
+  }
+
+  /* ---------- Right: vertical timeline ---------- */
+  #journey-{{ section_id }} .journey-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  #journey-{{ section_id }} .journey-timeline__row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 24px;
+    padding: 36px 0;
+    border-top: 1px solid var(--journey-divider);
+    transition: opacity 300ms ease;
+  }
+
+  #journey-{{ section_id }} .journey-timeline__row:last-child {
+    border-bottom: 1px solid var(--journey-divider);
+  }
+
+  #journey-{{ section_id }} .journey-timeline__row:hover {
+    opacity: 0.82;
+  }
+
+  #journey-{{ section_id }} .journey-timeline__number {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--journey-italic);
+    padding-top: 4px;
+  }
+
+  #journey-{{ section_id }} .journey-timeline__title {
+    font-family: var(--font-heading-family, Georgia, 'Times New Roman', serif);
+    font-weight: 400;
+    font-size: 28px;
+    color: var(--journey-heading);
+    margin: 0 0 12px;
+    line-height: 1.15;
+  }
+
+  #journey-{{ section_id }} .journey-timeline__description {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--journey-body);
+    margin: 0;
+    max-width: 46ch;
+  }
+
+  /* ---------- Scroll fade-up ---------- */
+  #journey-{{ section_id }} [data-journey-fade] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 600ms ease, transform 600ms ease;
+  }
+
+  #journey-{{ section_id }} [data-journey-fade].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #journey-{{ section_id }} [data-journey-fade] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* ---------- Mobile ---------- */
+  @media screen and (max-width: 989px) {
+    #journey-{{ section_id }} .journey-section__inner {
+      padding: 0 {% if s.section_width == 'full' %}0{% else %}20px{% endif %};
+    }
+
+    #journey-{{ section_id }} .journey-section__grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    #journey-{{ section_id }} .journey-section__heading {
+      margin: 0 0 28px;
+    }
+
+    #journey-{{ section_id }} .journey-section__heading-line1,
+    #journey-{{ section_id }} .journey-section__heading-line2 {
+      font-size: 40px;
+    }
+
+    #journey-{{ section_id }} .journey-section__video {
+      aspect-ratio: var(--journey-video-ratio);
+    }
+
+    #journey-{{ section_id }} .journey-timeline__row {
+      grid-template-columns: 40px 1fr;
+      gap: 16px;
+      padding: 28px 0;
+    }
+
+    #journey-{{ section_id }} .journey-timeline__title {
+      font-size: 22px;
+      margin: 0 0 8px;
+    }
+
+    #journey-{{ section_id }} .journey-timeline__description {
+      font-size: 15px;
+      max-width: none;
+    }
+  }
+{% endstyle %}
+
+<script>
+  (function () {
+    var root = document.getElementById('journey-{{ section_id }}');
+    if (!root) return;
+
+    var fadeEls = root.querySelectorAll('[data-journey-fade]');
+    if (fadeEls.length) {
+      if (!('IntersectionObserver' in window)) {
+        fadeEls.forEach(function (el) { el.classList.add('is-visible'); });
+      } else {
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+        );
+        fadeEls.forEach(function (el) { observer.observe(el); });
+      }
+    }
+
+    /* ---------- Mute / unmute toggle ---------- */
+    var muteBtn = root.querySelector('[data-journey-mute-toggle]');
+    var videoEl = root.querySelector('.journey-section__video');
+
+    if (muteBtn && videoEl && videoEl.tagName === 'VIDEO') {
+      muteBtn.addEventListener('click', function () {
+        videoEl.muted = !videoEl.muted;
+        var isMuted = videoEl.muted;
+        muteBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+        muteBtn.setAttribute('aria-label', isMuted ? 'Unmute video' : 'Mute video');
+      });
+    } else if (muteBtn) {
+      // No actual <video> element (e.g. poster-only fallback) — hide the control
+      muteBtn.style.display = 'none';
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "The Journey",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_line1",
+      "label": "Heading line 1 (regular)",
+      "default": "Five months."
+    },
+    {
+      "type": "text",
+      "id": "heading_line2",
+      "label": "Heading line 2 (italic, gold)",
+      "default": "One jar."
+    },
+    {
+      "type": "header",
+      "content": "Video"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Journey video",
+      "info": "Plays muted, autoplays, and loops. Upload an MP4 in the Files area or pick from your Shopify-hosted videos."
+    },
+    {
+      "type": "image_picker",
+      "id": "video_poster",
+      "label": "Poster / fallback image",
+      "info": "Shown while the video loads, and used instead of the video on devices that don't autoplay video."
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Video corner radius",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "video_aspect_ratio",
+      "label": "Video aspect ratio",
+      "options": [
+        { "value": "4 / 5.4", "label": "Portrait (4:5.4) — default" },
+        { "value": "9 / 16", "label": "Vertical (9:16) — Reels / TikTok style" }
+      ],
+      "default": "4 / 5.4"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        { "value": "page", "label": "Page width (1400px)" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Gap between columns",
+      "min": 24,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#3D5A40"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#F5F1E8"
+    },
+    {
+      "type": "color",
+      "id": "italic_color",
+      "label": "Italic accent / number color",
+      "default": "#C9A24B"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body text",
+      "default": "#D8DCD3"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider",
+      "default": "#5A7A5F"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "journey_step",
+      "name": "Journey step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_number",
+          "label": "Step number",
+          "info": "Leave blank to auto-number (01, 02, 03...)",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "step_title",
+          "label": "Step title",
+          "default": "Harvest"
+        },
+        {
+          "type": "textarea",
+          "id": "step_description",
+          "label": "Description",
+          "default": "Hand-collected from high-altitude Himalayan cliffs by experienced local harvesters during the short seasonal window."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "The Journey",
+      "blocks": [
+        {
+          "type": "journey_step",
+          "settings": {
+            "step_number": "01",
+            "step_title": "Harvest",
+            "step_description": "Hand-collected from high-altitude Himalayan cliffs by experienced local harvesters during the short seasonal window."
+          }
+        },
+        {
+          "type": "journey_step",
+          "settings": {
+            "step_number": "02",
+            "step_title": "Sun-Cure",
+            "step_description": "Purified naturally using traditional sun-curing methods with glacial spring water over several weeks."
+          }
+        },
+        {
+          "type": "journey_step",
+          "settings": {
+            "step_number": "03",
+            "step_title": "Filtration",
+            "step_description": "Triple-filtered to remove plant matter and impurities while preserving naturally occurring minerals."
+          }
+        },
+        {
+          "type": "journey_step",
+          "settings": {
+            "step_number": "04",
+            "step_title": "Verification",
+            "step_description": "Every batch independently tested for fulvic acid, heavy metals, and microbiological purity."
+          }
+        },
+        {
+          "type": "journey_step",
+          "settings": {
+            "step_number": "05",
+            "step_title": "Vessel",
+            "step_description": "Packed in premium UV-protective glass jars to preserve freshness and molecular integrity."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,234 @@
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+
+<footer class="hr-footer" style="
+  --hr-bg: {{ section.settings.bg_color }};
+  --hr-text: {{ section.settings.text_color }};
+  --hr-text-secondary: {{ section.settings.secondary_text_color }};
+  --hr-accent: {{ section.settings.accent_color }};
+  --hr-border: {{ section.settings.border_color }};
+  --hr-padding-y: {{ section.settings.section_padding }}px;
+">
+  <div class="hr-footer__inner">
+    <div class="hr-footer__grid">
+
+      <!-- Column 1: Brand -->
+      <div class="hr-footer__col hr-footer__col--brand">
+        {% if section.settings.logo != blank %}
+          {%- assign hr_logo_height = section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio -%}
+          <img
+            class="hr-footer__logo"
+            src="{{ section.settings.logo | image_url: width: 300 }}"
+            alt="{{ shop.name }}"
+            loading="lazy"
+            width="{{ section.settings.logo_width }}"
+            height="{{ hr_logo_height }}"
+          >
+        {% else %}
+          <p class="hr-footer__logo-text">{{ shop.name }}</p>
+        {% endif %}
+
+        {% if section.settings.brand_description != blank %}
+          <div class="hr-footer__desc">{{ section.settings.brand_description }}</div>
+        {% endif %}
+
+        <ul class="hr-footer__contact">
+          {% if section.settings.phone != blank %}
+            <li>Phone: <a href="tel:{{ section.settings.phone | strip }}">{{ section.settings.phone }}</a></li>
+          {% endif %}
+          {% if section.settings.email != blank %}
+            <li>Email: <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></li>
+          {% endif %}
+          {% if section.settings.address != blank %}
+            <li>{{ section.settings.address }}</li>
+          {% endif %}
+        </ul>
+
+        {% if section.settings.commitment_text != blank %}
+          <div class="hr-footer__commitment">
+            <h4>{{ section.settings.commitment_heading }}</h4>
+            <div>{{ section.settings.commitment_text }}</div>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Column 2: Company menu -->
+      <div class="hr-footer__col">
+        {% if section.settings.company_menu != blank %}
+          <h4 class="hr-footer__heading">{{ section.settings.company_heading }}</h4>
+          <details class="hr-footer__accordion" open>
+            <summary class="hr-footer__accordion-toggle">{{ section.settings.company_heading }}</summary>
+            <ul class="hr-footer__menu">
+              {% for link in section.settings.company_menu.links %}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endif %}
+      </div>
+
+      <!-- Column 3: Customer Service menu -->
+      <div class="hr-footer__col">
+        {% if section.settings.service_menu != blank %}
+          <h4 class="hr-footer__heading">{{ section.settings.service_heading }}</h4>
+          <details class="hr-footer__accordion" open>
+            <summary class="hr-footer__accordion-toggle">{{ section.settings.service_heading }}</summary>
+            <ul class="hr-footer__menu">
+              {% for link in section.settings.service_menu.links %}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endif %}
+      </div>
+
+      <!-- Column 4: Newsletter -->
+      <div class="hr-footer__col hr-footer__col--newsletter">
+        {% if section.settings.newsletter_heading != blank %}
+          <h4 class="hr-footer__heading">{{ section.settings.newsletter_heading }}</h4>
+        {% endif %}
+        {% if section.settings.newsletter_description != blank %}
+          <div class="hr-footer__desc">{{ section.settings.newsletter_description }}</div>
+        {% endif %}
+
+        {% form 'customer', class: 'hr-footer__form' %}
+          {% if form.posted_successfully? %}
+            <p class="hr-footer__form-success">Thank you for subscribing.</p>
+          {% endif %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input
+            type="email"
+            name="contact[email]"
+            placeholder="{{ section.settings.newsletter_placeholder }}"
+            required
+            class="hr-footer__input"
+            aria-label="{{ section.settings.newsletter_placeholder }}"
+          >
+          <button type="submit" class="hr-footer__subscribe">
+            {{ section.settings.subscribe_button_text }}
+          </button>
+        {% endform %}
+
+        <div class="hr-footer__social">
+          {% if section.settings.social_instagram != blank %}
+            <a href="{{ section.settings.social_instagram }}" aria-label="Instagram" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            </a>
+          {% endif %}
+          {% if section.settings.social_facebook != blank %}
+            <a href="{{ section.settings.social_facebook }}" aria-label="Facebook" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h-2a5 5 0 0 0-5 5v2H6v4h2v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+          {% endif %}
+          {% if section.settings.social_youtube != blank %}
+            <a href="{{ section.settings.social_youtube }}" aria-label="YouTube" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l6 3-6 3z"/></svg>
+            </a>
+          {% endif %}
+          {% if section.settings.social_linkedin != blank %}
+            <a href="{{ section.settings.social_linkedin }}" aria-label="LinkedIn" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="3"/><line x1="7" y1="10" x2="7" y2="17"/><line x1="7" y1="7" x2="7" y2="7"/><path d="M11 17v-4a2 2 0 0 1 4 0v4"/><line x1="11" y1="10" x2="11" y2="17"/></svg>
+            </a>
+          {% endif %}
+          {% if section.settings.social_whatsapp != blank %}
+            <a href="{{ section.settings.social_whatsapp }}" aria-label="WhatsApp" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21l1.5-4.5A8 8 0 1 1 8.5 19.5z"/></svg>
+            </a>
+          {% endif %}
+          {% if section.settings.social_x != blank %}
+            <a href="{{ section.settings.social_x }}" aria-label="X" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+            </a>
+          {% endif %}
+        </div>
+
+        {% if section.settings.amazon_enable and section.settings.amazon_url != blank %}
+          <a href="{{ section.settings.amazon_url }}" class="hr-footer__amazon" target="_blank" rel="noopener">
+            {{ section.settings.amazon_text }}
+          </a>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="hr-footer__bottom">
+    <div class="hr-footer__bottom-inner">
+      <div class="hr-footer__bottom-left">
+        {% if section.settings.copyright_text != blank %}
+          {{ section.settings.copyright_text | replace: "[year]", 'now' | date: '%Y' }}
+        {% else %}
+          &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+        {% endif %}
+      </div>
+
+      {% if section.settings.show_payment_icons %}
+        <div class="hr-footer__bottom-right">
+          {% for type in shop.enabled_payment_types %}
+            {{ type | payment_type_svg_tag: class: 'hr-footer__payment-icon' }}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "header", "content": "Brand" },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 80, "max": 300, "step": 10, "default": 160, "unit": "px" },
+    { "type": "richtext", "id": "brand_description", "label": "Brand description" },
+    { "type": "text", "id": "phone", "label": "Phone number" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "textarea", "id": "address", "label": "Business address (optional)" },
+
+    { "type": "header", "content": "Our Commitment" },
+    { "type": "text", "id": "commitment_heading", "label": "Heading", "default": "Our Commitment" },
+    { "type": "richtext", "id": "commitment_text", "label": "Text", "default": "<p>Our commitment is to deliver authentic Himalayan Shilajit with uncompromising purity, transparency, and quality.</p>" },
+
+    { "type": "header", "content": "Company column" },
+    { "type": "text", "id": "company_heading", "label": "Heading", "default": "Our Company" },
+    { "type": "link_list", "id": "company_menu", "label": "Menu" },
+
+    { "type": "header", "content": "Customer Service column" },
+    { "type": "text", "id": "service_heading", "label": "Heading", "default": "Customer Service" },
+    { "type": "link_list", "id": "service_menu", "label": "Menu" },
+
+    { "type": "header", "content": "Newsletter" },
+    { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Subscribe to HimaliRock" },
+    { "type": "richtext", "id": "newsletter_description", "label": "Description", "default": "<p>Stay connected for exclusive offers, wellness tips, and updates on our pure Himalayan Shilajit.</p>" },
+    { "type": "text", "id": "newsletter_placeholder", "label": "Email placeholder", "default": "Email address" },
+    { "type": "text", "id": "subscribe_button_text", "label": "Subscribe button text", "default": "Subscribe" },
+
+    { "type": "header", "content": "Social links (leave blank to hide)" },
+    { "type": "url", "id": "social_instagram", "label": "Instagram" },
+    { "type": "url", "id": "social_facebook", "label": "Facebook" },
+    { "type": "url", "id": "social_youtube", "label": "YouTube" },
+    { "type": "url", "id": "social_linkedin", "label": "LinkedIn" },
+    { "type": "url", "id": "social_whatsapp", "label": "WhatsApp" },
+    { "type": "url", "id": "social_x", "label": "X" },
+
+    { "type": "header", "content": "Amazon link" },
+    { "type": "checkbox", "id": "amazon_enable", "label": "Enable Amazon link", "default": true },
+    { "type": "text", "id": "amazon_text", "label": "Link text", "default": "Also available on Amazon →" },
+    { "type": "url", "id": "amazon_url", "label": "Amazon URL" },
+
+    { "type": "header", "content": "Bottom bar" },
+    { "type": "text", "id": "copyright_text", "label": "Copyright / left text", "default": "© [year] HimaliRock. All Rights Reserved." },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#0B0B0B" },
+    { "type": "color", "id": "text_color", "label": "Primary text", "default": "#FFFFFF" },
+    { "type": "color", "id": "secondary_text_color", "label": "Secondary text", "default": "#D8D8D8" },
+    { "type": "color", "id": "accent_color", "label": "Accent (gold)", "default": "#C9A961" },
+    { "type": "color", "id": "border_color", "label": "Border", "default": "#2A2620" },
+
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "section_padding", "label": "Vertical padding", "min": 20, "max": 120, "step": 4, "default": 64, "unit": "px" }
+  ]
+}
+{% endschema %}

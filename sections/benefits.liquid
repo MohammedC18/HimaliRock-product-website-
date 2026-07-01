@@ -1,0 +1,345 @@
+{%- liquid
+  assign s = section.settings
+-%}
+
+<section id="trust-badges-{{ section.id }}" class="tb-section">
+
+  {% if s.title != blank %}
+    <div class="tb-heading-row">
+      <span class="tb-line"></span>
+      <h2 class="tb-heading">{{ s.title }}</h2>
+      <span class="tb-line"></span>
+    </div>
+  {% endif %}
+
+  <div class="tb-grid">
+
+    <!-- Badge 1: Sourced above X ft -->
+    <div class="tb-item">
+      <div class="tb-circle">
+        {% if s.badge_1_image != blank %}
+          <img src="{{ s.badge_1_image | image_url: width: 100 }}" alt="{{ s.badge_1_text }}" loading="lazy" width="44" height="44">
+        {% else %}
+          <svg class="tb-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 34l11-16 6 8 4-5 15 13H6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M15 22l1.6-3.2L18 22" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="34" cy="12" r="3.2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M34 8.2v-2.4M34 15.8v2.4M37.5 12h2.4M27.8 12h2.4M36.6 9.4l1.7-1.7M29.7 14.6l1.7-1.7M36.6 14.6l1.7 1.7M29.7 9.4l1.7 1.7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        {% endif %}
+      </div>
+      <p class="tb-text">{{ s.badge_1_text }}</p>
+    </div>
+
+    <!-- Badge 2: Third-party lab tested -->
+    <div class="tb-item">
+      <div class="tb-circle">
+        {% if s.badge_2_image != blank %}
+          <img src="{{ s.badge_2_image | image_url: width: 100 }}" alt="{{ s.badge_2_text }}" loading="lazy" width="44" height="44">
+        {% else %}
+          <svg class="tb-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 8h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M21 8v9.5L13.3 30.8c-1.3 2.3.3 5.2 3 5.2h15.4c2.7 0 4.3-2.9 3-5.2L27 17.5V8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16.5 27h15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M20.5 31.5l2.3 2.3 4.2-4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        {% endif %}
+      </div>
+      <p class="tb-text">{{ s.badge_2_text }}</p>
+    </div>
+
+    <!-- Badge 3: Solvent-free purification -->
+    <div class="tb-item">
+      <div class="tb-circle">
+        {% if s.badge_3_image != blank %}
+          <img src="{{ s.badge_3_image | image_url: width: 100 }}" alt="{{ s.badge_3_text }}" loading="lazy" width="44" height="44">
+        {% else %}
+          <svg class="tb-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 9c5 6.5 10 12.6 10 18C34 33.3 29.5 38 24 38s-10-4.7-10-11c0-5.4 5-11.5 10-18Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M19.3 28c0 2.8 2.1 5 4.9 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M14 12L34 32" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        {% endif %}
+      </div>
+      <p class="tb-text">{{ s.badge_3_text }}</p>
+    </div>
+
+    <!-- Badge 4: X+ trace minerals -->
+    <div class="tb-item">
+      <div class="tb-circle">
+        {% if s.badge_4_image != blank %}
+          <img src="{{ s.badge_4_image | image_url: width: 100 }}" alt="{{ s.badge_4_text }}" loading="lazy" width="44" height="44">
+        {% else %}
+          <svg class="tb-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 8l9 6-3 11H18l-3-11 9-6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M24 8v25M15 14l9 11 9-11" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M18 33h12M20 37h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        {% endif %}
+      </div>
+      <p class="tb-text">{{ s.badge_4_text }}</p>
+    </div>
+
+  </div>
+</section>
+
+{% style %}
+  #trust-badges-{{ section.id }} {
+    background-color: {{ s.bg_color }};
+    padding: 52px 32px;
+  }
+
+  #trust-badges-{{ section.id }} .tb-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 720px;
+    margin: 0 auto 44px;
+  }
+
+  #trust-badges-{{ section.id }} .tb-line {
+    flex: 1;
+    max-width: 130px;
+    height: 1.5px;
+    background-color: {{ s.accent_color }};
+    opacity: 0.55;
+  }
+
+  #trust-badges-{{ section.id }} .tb-heading {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 25px;
+    letter-spacing: 0.01em;
+    color: {{ s.text_color }};
+    text-align: center;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  #trust-badges-{{ section.id }} .tb-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  #trust-badges-{{ section.id }} .tb-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  #trust-badges-{{ section.id }} .tb-circle {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background-color: {{ s.icon_bg_color }};
+    border: 1px solid {{ s.icon_border_color }};
+    color: {{ s.accent_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  #trust-badges-{{ section.id }} .tb-item:hover .tb-circle {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+  }
+
+  #trust-badges-{{ section.id }} .tb-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  #trust-badges-{{ section.id }} .tb-circle img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+
+  #trust-badges-{{ section.id }} .tb-text {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: {{ s.accent_color }};
+    margin: 0;
+    line-height: 1.35;
+    max-width: 15ch;
+  }
+
+  @media (max-width: 1024px) {
+    #trust-badges-{{ section.id }} .tb-grid {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 30px;
+      column-gap: 20px;
+    }
+
+    #trust-badges-{{ section.id }} .tb-heading {
+      font-size: 20px;
+      white-space: normal;
+    }
+
+    #trust-badges-{{ section.id }} .tb-line {
+      max-width: 44px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    #trust-badges-{{ section.id }} {
+      padding: 36px 20px;
+    }
+
+    #trust-badges-{{ section.id }} .tb-heading-row {
+      margin-bottom: 28px;
+    }
+
+    #trust-badges-{{ section.id }} .tb-heading {
+      font-size: 18px;
+    }
+
+    #trust-badges-{{ section.id }} .tb-circle {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 10px;
+    }
+
+    #trust-badges-{{ section.id }} .tb-icon {
+      width: 26px;
+      height: 26px;
+    }
+
+    #trust-badges-{{ section.id }} .tb-circle img {
+      width: 28px;
+      height: 28px;
+    }
+
+    #trust-badges-{{ section.id }} .tb-text {
+      font-size: 12.5px;
+      max-width: 12ch;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Trust Badges",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Title"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Benefits of Himalirock Shilajit Gold"
+    },
+    {
+      "type": "header",
+      "content": "Badge 1 — Sourcing"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_text",
+      "label": "Badge 1 text",
+      "default": "Sourced above 16,000 ft"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_1_image",
+      "label": "Badge 1 custom icon (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Badge 2 — Lab testing"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_text",
+      "label": "Badge 2 text",
+      "default": "Third-party lab tested"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_2_image",
+      "label": "Badge 2 custom icon (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Badge 3 — Purification"
+    },
+    {
+      "type": "text",
+      "id": "badge_3_text",
+      "label": "Badge 3 text",
+      "default": "Solvent-free purification"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_3_image",
+      "label": "Badge 3 custom icon (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Badge 4 — Minerals"
+    },
+    {
+      "type": "text",
+      "id": "badge_4_text",
+      "label": "Badge 4 text",
+      "default": "84+ trace minerals"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_4_image",
+      "label": "Badge 4 custom icon (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section background",
+      "default": "#FAFAF8"
+    },
+    {
+      "type": "color",
+      "id": "icon_bg_color",
+      "label": "Icon circle background",
+      "default": "#FBF3E4"
+    },
+    {
+      "type": "color",
+      "id": "icon_border_color",
+      "label": "Icon circle border",
+      "default": "#E9D9B6"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Icon & badge text color",
+      "default": "#8A6420"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Title color",
+      "default": "#1A1A1A"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Badges"
+    }
+  ]
+}
+{% endschema %}

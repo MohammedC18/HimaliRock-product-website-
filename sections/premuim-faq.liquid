@@ -1,0 +1,738 @@
+{% comment %}
+  Premium FAQ Section — HimaliRock
+  Luxury editorial two-column FAQ: label + headline + CTA on the left,
+  accordion FAQ list on the right. Cream/black/gold aesthetic.
+  Accordion uses a pure-CSS grid height transition (0fr -> 1fr) — no JS
+  height measuring, no flicker, no layout jump. JS only toggles a
+  data-open attribute via a single delegated click listener.
+{% endcomment %}
+
+<!-- START PREMIUM FAQ SECTION -->
+<section
+  class="hr-faq{% if section.settings.section_width == 'boxed' %} hr-faq--boxed{% endif %}"
+  data-hr-faq-section
+  data-section-id="{{ section.id }}"
+  style="
+    --hr-faq-bg: {{ section.settings.bg_color }};
+    --hr-faq-text: {{ section.settings.text_color }};
+    --hr-faq-gold: {{ section.settings.accent_color }};
+    --hr-faq-border: {{ section.settings.border_color }};
+    --hr-faq-content-max-width: {{ section.settings.content_max_width }}px;
+    --hr-faq-h-padding: {{ section.settings.horizontal_padding }}px;
+    --hr-faq-column-gap: {{ section.settings.column_gap }}px;
+    --hr-faq-padding-top: {{ section.settings.padding_top }}px;
+    --hr-faq-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --hr-faq-heading-size: {{ section.settings.heading_size }}px;
+    --hr-faq-label-size: {{ section.settings.label_size }}px;
+    --hr-faq-question-size: {{ section.settings.question_size }}px;
+    --hr-faq-answer-size: {{ section.settings.answer_size }}px;
+    --hr-faq-row-padding: {{ section.settings.faq_row_padding }}px;
+    --hr-faq-answer-padding-bottom: {{ section.settings.answer_padding_bottom }}px;
+    --hr-faq-divider-thickness: {{ section.settings.divider_thickness }}px;
+    --hr-faq-anim-speed: {{ section.settings.animation_speed }}ms;
+    --hr-faq-radius: {{ section.settings.section_radius }}px;
+  "
+>
+  <div class="hr-faq__container">
+
+    <div class="hr-faq__left">
+      <div class="hr-faq__left-inner">
+        {% if section.settings.label != blank %}
+          <p class="hr-faq__label">{{ section.settings.label }}</p>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="hr-faq__heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.subtext != blank %}
+          {% if section.settings.cta_link != blank %}
+            <a href="{{ section.settings.cta_link }}" class="hr-faq__cta">
+              <span>{{ section.settings.subtext }}</span>
+              <svg class="hr-faq__cta-arrow" width="16" height="11" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.5 1L17 6M17 6L11.5 11M17 6H1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          {% else %}
+            <p class="hr-faq__subtext">{{ section.settings.subtext }}</p>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hr-faq__right">
+      <div class="hr-faq__accordion" data-hr-faq-accordion data-single-open="{{ section.settings.single_open }}">
+        {% for block in section.blocks %}
+          {% if block.type == 'faq_item' %}
+            <div class="hr-faq__item" data-hr-faq-item data-open="false" {{ block.shopify_attributes }}>
+              <button
+                class="hr-faq__question"
+                type="button"
+                aria-expanded="false"
+                data-hr-faq-trigger
+                id="hr-faq-trigger-{{ section.id }}-{{ forloop.index }}"
+                aria-controls="hr-faq-panel-{{ section.id }}-{{ forloop.index }}"
+              >
+                <span class="hr-faq__question-text">{{ block.settings.question }}</span>
+                <span class="hr-faq__icon" aria-hidden="true">
+                  <span class="hr-faq__icon-line hr-faq__icon-line--h"></span>
+                  <span class="hr-faq__icon-line hr-faq__icon-line--v"></span>
+                </span>
+              </button>
+
+              <div
+                class="hr-faq__answer-wrap"
+                id="hr-faq-panel-{{ section.id }}-{{ forloop.index }}"
+                role="region"
+                aria-labelledby="hr-faq-trigger-{{ section.id }}-{{ forloop.index }}"
+                data-hr-faq-panel
+              >
+                <div class="hr-faq__answer-clip">
+                  <div class="hr-faq__answer-inner">
+                    <div class="hr-faq__answer">{{ block.settings.answer }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .hr-faq {
+    background-color: var(--hr-faq-bg);
+    color: var(--hr-faq-text);
+    padding-top: var(--hr-faq-padding-top);
+    padding-bottom: var(--hr-faq-padding-bottom);
+    font-family: var(--font-body-family, inherit);
+    border-radius: var(--hr-faq-radius);
+  }
+
+  .hr-faq--boxed {
+    margin: 0 24px;
+  }
+
+  .hr-faq__container {
+    max-width: var(--hr-faq-content-max-width);
+    margin: 0 auto;
+    padding: 0 var(--hr-faq-h-padding);
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--hr-faq-column-gap);
+    align-items: start;
+  }
+
+  /* LEFT SIDE */
+  .hr-faq__left-inner {
+    position: sticky;
+    top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hr-faq__label {
+    font-family: var(--font-body-family, sans-serif);
+    font-size: var(--hr-faq-label-size);
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--hr-faq-gold);
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .hr-faq__heading {
+    font-family: var(--font-heading-family, serif);
+    font-size: clamp(26px, 3.2vw, var(--hr-faq-heading-size));
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+    margin: 0;
+    color: var(--hr-faq-text);
+  }
+
+  .hr-faq__subtext {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--hr-faq-text);
+    opacity: 0.65;
+    margin: 0;
+    max-width: 300px;
+  }
+
+  .hr-faq__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+    color: var(--hr-faq-text);
+    text-decoration: none;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--hr-faq-border);
+    transition: color 0.3s ease, border-color 0.3s ease, gap 0.3s ease;
+  }
+
+  .hr-faq__cta:hover {
+    color: var(--hr-faq-gold);
+    border-color: var(--hr-faq-gold);
+    gap: 13px;
+  }
+
+  .hr-faq__cta-arrow {
+    transition: transform 0.3s ease;
+  }
+
+  .hr-faq__cta:hover .hr-faq__cta-arrow {
+    transform: translateX(2px);
+  }
+
+  /* RIGHT SIDE — ACCORDION */
+  .hr-faq__accordion {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hr-faq__item {
+    border-bottom: var(--hr-faq-divider-thickness) solid var(--hr-faq-border);
+  }
+
+  .hr-faq__item:first-child {
+    border-top: var(--hr-faq-divider-thickness) solid var(--hr-faq-border);
+  }
+
+  .hr-faq__question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--hr-faq-row-padding) 0;
+    text-align: left;
+    font-family: var(--font-body-family, inherit);
+  }
+
+  .hr-faq__question-text {
+    font-size: var(--hr-faq-question-size);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--hr-faq-text);
+    transition: color 0.3s ease;
+  }
+
+  .hr-faq__question:hover .hr-faq__question-text {
+    color: var(--hr-faq-gold);
+  }
+
+  .hr-faq__item[data-open="true"] .hr-faq__question-text {
+    color: var(--hr-faq-gold);
+  }
+
+  .hr-faq__icon {
+    position: relative;
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+  }
+
+  .hr-faq__icon-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background-color: var(--hr-faq-text);
+    transition: transform var(--hr-faq-anim-speed) cubic-bezier(0.65, 0, 0.35, 1), background-color 0.3s ease;
+  }
+
+  .hr-faq__icon-line--h {
+    width: 13px;
+    height: 1px;
+    transform: translate(-50%, -50%);
+  }
+
+  .hr-faq__icon-line--v {
+    width: 1px;
+    height: 13px;
+    transform: translate(-50%, -50%);
+  }
+
+  .hr-faq__question:hover .hr-faq__icon-line {
+    background-color: var(--hr-faq-gold);
+  }
+
+  .hr-faq__item[data-open="true"] .hr-faq__icon-line {
+    background-color: var(--hr-faq-gold);
+  }
+
+  .hr-faq__item[data-open="true"] .hr-faq__icon-line--v {
+    transform: translate(-50%, -50%) rotate(90deg);
+    opacity: 0;
+  }
+
+  .hr-faq__item[data-open="true"] .hr-faq__icon-line--h {
+    transform: translate(-50%, -50%) rotate(180deg);
+  }
+
+  /* CSS-only height animation via grid-template-rows (0fr -> 1fr) */
+  .hr-faq__answer-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--hr-faq-anim-speed) cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .hr-faq__item[data-open="true"] .hr-faq__answer-wrap {
+    grid-template-rows: 1fr;
+  }
+
+  .hr-faq__answer-clip {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .hr-faq__answer-inner {
+    padding-bottom: var(--hr-faq-answer-padding-bottom);
+    padding-right: 40px;
+  }
+
+  .hr-faq__answer {
+    font-size: var(--hr-faq-answer-size);
+    line-height: 1.65;
+    color: var(--hr-faq-text);
+    opacity: 0.7;
+  }
+
+  .hr-faq__answer p {
+    margin: 0 0 10px 0;
+  }
+
+  .hr-faq__answer p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* MOBILE */
+  @media screen and (max-width: 989px) {
+    .hr-faq {
+      padding-top: calc(var(--hr-faq-padding-top) * 0.65);
+      padding-bottom: calc(var(--hr-faq-padding-bottom) * 0.65);
+    }
+
+    .hr-faq--boxed {
+      margin: 0 12px;
+    }
+
+    .hr-faq__container {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 0 calc(var(--hr-faq-h-padding) * 0.6);
+    }
+
+    .hr-faq__left-inner {
+      position: static;
+      gap: 10px;
+    }
+
+    .hr-faq__heading {
+      font-size: clamp(24px, 7vw, calc(var(--hr-faq-heading-size) * 0.8));
+    }
+
+    .hr-faq__subtext {
+      max-width: 100%;
+    }
+
+    .hr-faq__question {
+      padding: calc(var(--hr-faq-row-padding) * 0.75) 0;
+      gap: 16px;
+    }
+
+    .hr-faq__question-text {
+      font-size: calc(var(--hr-faq-question-size) * 0.94);
+    }
+
+    .hr-faq__answer-inner {
+      padding-right: 0;
+      padding-bottom: calc(var(--hr-faq-answer-padding-bottom) * 0.85);
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    function openItem(item) {
+      item.setAttribute('data-open', 'true');
+      var trigger = item.querySelector('[data-hr-faq-trigger]');
+      if (trigger) trigger.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeItem(item) {
+      item.setAttribute('data-open', 'false');
+      var trigger = item.querySelector('[data-hr-faq-trigger]');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    function initFaqAccordion(section) {
+      if (!section || section.getAttribute('data-hr-faq-bound') === 'true') return;
+      section.setAttribute('data-hr-faq-bound', 'true');
+
+      var accordion = section.querySelector('[data-hr-faq-accordion]');
+      if (!accordion) return;
+
+      accordion.addEventListener('click', function (e) {
+        var trigger = e.target.closest('[data-hr-faq-trigger]');
+        if (!trigger || !accordion.contains(trigger)) return;
+
+        var item = trigger.closest('[data-hr-faq-item]');
+        if (!item) return;
+
+        var isOpen = item.getAttribute('data-open') === 'true';
+        var singleOpen = accordion.getAttribute('data-single-open') === 'true';
+
+        if (singleOpen && !isOpen) {
+          var openItems = accordion.querySelectorAll('[data-hr-faq-item][data-open="true"]');
+          openItems.forEach(function (openEl) {
+            if (openEl !== item) closeItem(openEl);
+          });
+        }
+
+        if (isOpen) {
+          closeItem(item);
+        } else {
+          openItem(item);
+        }
+      });
+    }
+
+    function initAll(scope) {
+      var scopeEl = scope || document;
+      var sections = scopeEl.querySelectorAll('[data-hr-faq-section]');
+      sections.forEach(initFaqAccordion);
+      // if scopeEl itself is the section (Shopify passes the section root on reload)
+      if (scopeEl.matches && scopeEl.matches('[data-hr-faq-section]')) {
+        initFaqAccordion(scopeEl);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { initAll(document); });
+    } else {
+      initAll(document);
+    }
+
+    document.addEventListener('shopify:section:load', function (event) {
+      initAll(event.target);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Premium FAQ",
+  "tag": "section",
+  "class": "section-premium-faq",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Left Column Content"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section label",
+      "default": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions, answered."
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "CTA text",
+      "default": "Still curious? Talk to us"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Accordion Behavior"
+    },
+    {
+      "type": "checkbox",
+      "id": "single_open",
+      "label": "Only allow one FAQ open at a time",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "animation_speed",
+      "label": "Animation speed",
+      "min": 150,
+      "max": 500,
+      "step": 10,
+      "unit": "ms",
+      "default": 300
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#F7F1E8"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Gold accent color",
+      "default": "#C9A961"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Divider / border color",
+      "default": "#E2D8C6"
+    },
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        { "value": "full", "label": "Full width" },
+        { "value": "boxed", "label": "Boxed (with side margin)" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "section_radius",
+      "label": "Section corner radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Content width",
+      "min": 800,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "default": 1140
+    },
+    {
+      "type": "range",
+      "id": "horizontal_padding",
+      "label": "Horizontal padding",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column gap",
+      "min": 24,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 38
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Label size",
+      "min": 9,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "question_size",
+      "label": "Question size",
+      "min": 13,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "answer_size",
+      "label": "Answer size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "FAQ Row Spacing"
+    },
+    {
+      "type": "range",
+      "id": "faq_row_padding",
+      "label": "Question row padding",
+      "min": 10,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "answer_padding_bottom",
+      "label": "Answer bottom padding",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "divider_thickness",
+      "label": "Divider thickness",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Question goes here"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Answer goes here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Premium FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is Shilajit?",
+            "answer": "<p>Shilajit is a mineral-rich resin formed over centuries in the high-altitude rocks of the Himalayas. It is packed with fulvic acid and trace minerals that support energy, vitality, and overall wellbeing.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I take it?",
+            "answer": "<p>Take a pea-sized amount (roughly 300-500mg) and dissolve it in warm water, milk, or tea once daily, preferably in the morning on an empty stomach.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "When will I feel results?",
+            "answer": "<p>Most people notice a difference in energy and focus within 1-2 weeks of consistent use, with deeper benefits building over 4-6 weeks.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is it third-party tested?",
+            "answer": "<p>Yes. Every batch is independently lab-tested for purity, heavy metals, and potency before it reaches you.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What makes HimaliRock different?",
+            "answer": "<p>We source directly from high-altitude Himalayan regions and use a traditional purification process, with no fillers, additives, or shortcuts.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>Yes, we ship worldwide. Delivery times vary by destination and are shown at checkout.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+<!-- END PREMIUM FAQ SECTION -->

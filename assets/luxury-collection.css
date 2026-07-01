@@ -1,0 +1,711 @@
+/* ==========================================================================
+   Luxury Collection Grid — HimaliRock reference redesign
+   Editorial, minimal, warm-gold luxury wellness aesthetic.
+   ========================================================================== */
+
+.lux-collection {
+  --lux-bg: #F8F4EC;
+  --lux-text: #14110E;
+  --lux-accent: #AD8342;
+  --lux-border: rgba(20, 17, 14, 0.09);
+  --lux-serif: 'Cormorant Garamond', Georgia, serif;
+  --lux-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --lux-sticky-offset: 0px;
+
+  background: var(--lux-bg);
+  color: var(--lux-text);
+  font-family: var(--lux-sans);
+
+  width: 100%;
+  max-width: 1760px;
+  margin: 0 auto;
+  padding-inline: clamp(16px, 4vw, 56px);
+  padding-block: clamp(28px, 6vw, 72px) clamp(48px, 8vw, 96px);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+.lux-collection *,
+.lux-collection *::before,
+.lux-collection *::after {
+  box-sizing: border-box;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   HERO — single centered block
+   ========================================================================== */
+.lux-hero {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 900ms ease, transform 900ms ease;
+
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+  padding-bottom: clamp(28px, 5vw, 44px);
+}
+
+.lux-hero.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lux-hero__eyebrow {
+  font-family: var(--lux-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--lux-accent);
+  margin: 0 0 14px;
+}
+
+.lux-hero__title {
+  font-family: var(--lux-serif);
+  font-weight: 500;
+  font-size: clamp(38px, 7vw, 64px);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin: 0 0 14px;
+}
+
+.lux-hero__subtext {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(20, 17, 14, 0.62);
+  margin: 0 auto;
+  font-weight: 400;
+  max-width: 46ch;
+}
+
+/* ==========================================================================
+   CONTROL BAR — single row: text tabs (left) / search + sort (right)
+   ========================================================================== */
+.lux-control-bar {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 800ms ease, transform 800ms ease;
+  transition-delay: 80ms;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-block: 16px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--lux-border);
+}
+
+.lux-control-bar.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lux-filters {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 12px, black calc(100% - 12px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, black 12px, black calc(100% - 12px), transparent 100%);
+}
+.lux-filters::-webkit-scrollbar { display: none; }
+
+.lux-filters__list {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+  margin: 0;
+  padding: 2px 2px 6px;
+}
+
+.lux-filters__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  min-height: 32px;
+  padding: 0 1px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(20, 17, 14, 0.45);
+  transition: color 250ms ease;
+}
+
+.lux-filters__item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: var(--lux-text);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.lux-filters__item:hover {
+  color: var(--lux-text);
+}
+
+.lux-filters__item.is-active {
+  color: var(--lux-text);
+  font-weight: 600;
+}
+
+.lux-filters__item.is-active::after {
+  transform: scaleX(1);
+}
+
+.lux-filters__item:focus-visible {
+  outline: 2px solid var(--lux-accent);
+  outline-offset: 4px;
+}
+
+.lux-control-bar__right {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.lux-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lux-search__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--lux-text);
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  transition: background 200ms ease;
+}
+
+.lux-search__toggle:hover {
+  background: rgba(20, 17, 14, 0.06);
+}
+
+.lux-search__toggle:focus-visible {
+  outline: 2px solid var(--lux-accent);
+  outline-offset: 2px;
+}
+
+.lux-search__icon--close {
+  display: none;
+}
+
+.lux-search__form {
+  position: absolute;
+  right: 44px;
+  top: 50%;
+  transform: translateY(-50%) scaleX(0.9);
+  transform-origin: right center;
+  width: 220px;
+  max-width: calc(100vw - 120px);
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid var(--lux-border);
+  border-radius: 999px;
+  padding: 0 16px;
+  min-height: 40px;
+  box-shadow: 0 6px 18px rgba(20, 17, 14, 0.08);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.lux-search.is-open .lux-search__form {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) scaleX(1);
+}
+
+.lux-search.is-open .lux-search__icon--find {
+  display: none;
+}
+
+.lux-search.is-open .lux-search__icon--close {
+  display: block;
+}
+
+.lux-search__input {
+  border: none;
+  background: transparent;
+  font-family: var(--lux-sans);
+  font-size: 14px;
+  color: var(--lux-text);
+  width: 100%;
+  padding: 10px 0;
+  min-width: 0;
+}
+
+.lux-search__input:focus {
+  outline: none;
+}
+
+.lux-search__input::placeholder {
+  color: rgba(20, 17, 14, 0.4);
+}
+
+.lux-sort {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.lux-sort__select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  font-family: var(--lux-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lux-text);
+  padding: 0 20px 0 0;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.lux-sort__select:focus-visible {
+  outline: 2px solid var(--lux-accent);
+  outline-offset: 2px;
+}
+
+.lux-sort__caret {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: rgba(20, 17, 14, 0.55);
+}
+
+/* ==========================================================================
+   PRODUCT GRID — 1 col mobile / 2 col tablet / 3 col desktop
+   ========================================================================== */
+.lux-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 40px;
+  list-style: none;
+  margin: clamp(24px, 5vw, 40px) 0 0;
+  padding: 0;
+}
+
+@media (min-width: 560px) {
+  .lux-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 20px;
+    row-gap: 36px;
+  }
+}
+
+@media (min-width: 990px) {
+  .lux-grid {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 40px;
+    row-gap: 56px;
+  }
+}
+
+.lux-card {
+  position: relative;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 700ms ease, transform 700ms ease;
+  transition-delay: var(--lux-delay, 0ms);
+}
+
+.lux-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lux-card__media {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: rgba(20, 17, 14, 0.04);
+  border-radius: 16px;
+  transition: box-shadow 300ms ease;
+  contain: layout paint;
+}
+
+.lux-card:hover .lux-card__media,
+.lux-card:focus-within .lux-card__media {
+  box-shadow: 0 22px 36px -20px rgba(20, 17, 14, 0.3);
+}
+
+.lux-card__media-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.lux-card__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease, opacity 300ms ease;
+}
+
+.lux-card__image--primary {
+  z-index: 1;
+}
+
+.lux-card__image--secondary {
+  z-index: 2;
+  opacity: 0;
+}
+
+.lux-card:hover .lux-card__image--primary,
+.lux-card:focus-within .lux-card__image--primary {
+  transform: scale(1.05);
+}
+
+.lux-card:hover .lux-card__image--secondary,
+.lux-card:focus-within .lux-card__image--secondary {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.lux-card__placeholder-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.lux-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: var(--lux-text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.lux-card__badge--sale {
+  background: var(--lux-text);
+  color: var(--lux-bg);
+}
+
+/* ==========================================================================
+   ADD TO CART — floating circular button
+   ========================================================================== */
+.lux-card__add {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #14110E;
+  color: #FFFFFF;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 250ms ease, transform 250ms ease, background 250ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lux-card:hover .lux-card__add,
+  .lux-card:focus-within .lux-card__add,
+  .lux-card__add:focus-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .lux-card__add {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lux-card__add:hover {
+  background: var(--lux-accent);
+}
+
+.lux-card__add:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.lux-card__add-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.lux-card__add-icon--check {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.lux-card__add.is-added .lux-card__add-icon--plus {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.lux-card__add.is-added .lux-card__add-icon--check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lux-card__add.is-loading {
+  cursor: progress;
+  opacity: 0.6 !important;
+}
+
+/* ==========================================================================
+   CARD INFO — two-tone serif italic titles
+   ========================================================================== */
+.lux-card__info-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.lux-card__info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+  transition: transform 300ms ease;
+}
+
+.lux-card:hover .lux-card__info,
+.lux-card:focus-within .lux-card__info {
+  transform: translateY(-2px);
+}
+
+.lux-card__title {
+  font-family: var(--lux-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 19px;
+  color: var(--lux-text);
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+.lux-card__title-accent {
+  color: var(--lux-accent);
+}
+
+.lux-card__subtitle {
+  font-family: var(--lux-sans);
+  font-size: 12.5px;
+  color: rgba(20, 17, 14, 0.55);
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.lux-card__price {
+  font-family: var(--lux-sans);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: right;
+  flex-shrink: 0;
+  padding-top: 3px;
+}
+
+.lux-card__price--sale {
+  color: var(--lux-accent);
+  margin-right: 6px;
+}
+
+.lux-card__price--compare {
+  text-decoration: line-through;
+  color: rgba(20, 17, 14, 0.4);
+  font-weight: 400;
+  font-size: 13px;
+}
+
+@media (min-width: 750px) {
+  .lux-card__title { font-size: 21px; }
+  .lux-card__subtitle,
+  .lux-card__price--compare { font-size: 13px; }
+  .lux-card__price { font-size: 15px; }
+}
+
+/* ==========================================================================
+   TABLET / DESKTOP — control bar goes into one horizontal row
+   ========================================================================== */
+@media (min-width: 750px) {
+  .lux-control-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .lux-filters {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .lux-control-bar__right {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 990px) {
+  .lux-control-bar {
+    padding-block: 20px;
+  }
+
+  .lux-search__form {
+    width: 260px;
+  }
+}
+
+/* ==========================================================================
+   PAGINATION
+   ========================================================================== */
+.lux-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: clamp(48px, 8vw, 88px);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lux-pagination__link {
+  color: var(--lux-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--lux-text);
+  padding-bottom: 2px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 300ms ease;
+}
+
+.lux-pagination__link:hover {
+  opacity: 0.6;
+}
+
+.lux-pagination__status {
+  color: rgba(20, 17, 14, 0.5);
+}
+
+/* ==========================================================================
+   EMPTY STATE
+   ========================================================================== */
+.lux-empty {
+  text-align: center;
+  padding: 64px 20px;
+  color: rgba(20, 17, 14, 0.6);
+}
+
+.lux-empty__reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--lux-text);
+  border-bottom: 1px solid var(--lux-text);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.lux-collection .button {
+  border-radius: 4px;
+  background: #14110E;
+  color: #FFFFFF;
+  border: none;
+  padding: 14px 32px;
+  min-height: 44px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 300ms ease;
+}
+
+.lux-collection .button:hover {
+  background: var(--lux-accent);
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .lux-hero,
+  .lux-control-bar,
+  .lux-card,
+  .lux-card__image,
+  .lux-card__info,
+  .lux-filters__item,
+  .lux-card__add,
+  .lux-card__add-icon,
+  .lux-search__form {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

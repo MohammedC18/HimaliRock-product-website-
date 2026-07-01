@@ -1,0 +1,677 @@
+{% comment %}
+  Lab Transparency — image + heading + editorial list of lab test results,
+  built from "Lab Test Row" blocks (merchant-addable, reorderable, unlimited),
+  with a button linking out to an uploaded report file for viewing/downloading.
+{% endcomment %}
+
+{%- liquid
+  assign section_id = section.id
+  assign s = section.settings
+  assign row_blocks = section.blocks | where: 'type', 'lab_row'
+  assign anchor_id = s.custom_id | default: 'lab-reports'
+-%}
+
+{%- comment -%}
+  anchor_id gives header/menu links a stable target: href="{{ routes.root_url }}#{{ anchor_id }}"
+  The marker span sits just above the section so scroll-margin-top math stays simple
+  even if section.id changes.
+{%- endcomment -%}
+<section id="lab-{{ section_id }}" data-anchor-id="{{ anchor_id }}" class="lab-section" data-lab-section>
+  <span id="{{ anchor_id }}" class="lab-anchor" aria-hidden="true" style="position: relative; display: block; top: calc(var(--header-height, 96px) * -1); visibility: hidden;"></span>
+  <div class="lab-section__inner">
+    <div class="lab-section__grid">
+
+      <!-- LEFT: Image -->
+      <div class="lab-section__media" data-lab-fade>
+        {% if s.image != blank %}
+          <img
+            src="{{ s.image | image_url: width: 1200 }}"
+            srcset="
+              {{ s.image | image_url: width: 600 }} 600w,
+              {{ s.image | image_url: width: 900 }} 900w,
+              {{ s.image | image_url: width: 1200 }} 1200w,
+              {{ s.image | image_url: width: 1600 }} 1600w
+            "
+            sizes="(max-width: 749px) 100vw, 45vw"
+            alt="{{ s.image.alt | default: s.heading_line1 }}"
+            loading="lazy"
+            width="{{ s.image.width }}"
+            height="{{ s.image.height }}"
+            class="lab-section__image"
+          >
+        {% else %}
+          <div class="lab-section__image lab-section__image--placeholder">
+            {{ 'image' | placeholder_svg_tag }}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- RIGHT: Content -->
+      <div class="lab-section__content" data-lab-fade>
+        {% if s.eyebrow != blank %}
+          <p class="lab-section__eyebrow">{{ s.eyebrow }}</p>
+        {% endif %}
+
+        <h2 class="lab-section__heading">
+          {% if s.heading_line1 != blank %}
+            <span class="lab-section__heading-line1">{{ s.heading_line1 }}</span>
+          {% endif %}
+          {% if s.heading_line2 != blank %}
+            <span class="lab-section__heading-line2">{{ s.heading_line2 }}</span>
+          {% endif %}
+        </h2>
+
+        {% if s.body_text != blank %}
+          <div class="lab-section__body">{{ s.body_text }}</div>
+        {% endif %}
+
+        {% if row_blocks.size > 0 %}
+          <dl class="lab-results">
+            {% for block in row_blocks %}
+              <div class="lab-results__row" {{ block.shopify_attributes }}>
+                {% if block.settings.label != blank %}
+                  <dt class="lab-results__label">{{ block.settings.label }}</dt>
+                {% endif %}
+                {% if block.settings.value != blank %}
+                  <dd class="lab-results__value">{{ block.settings.value }}</dd>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </dl>
+        {% endif %}
+
+        {% if s.button_label != blank %}
+          <a
+            href="{{ s.report_url | default: '#' }}"
+            class="lab-section__button"
+            {% if s.report_url != blank %}
+              target="_blank"
+              rel="noopener noreferrer"
+              {% if s.force_download %}download{% endif %}
+            {% endif %}
+          >
+            {{ s.button_label }}
+          </a>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% style %}
+  #shopify-section-{{ section_id }} {
+    background-color: {{ s.bg_color }};
+  }
+
+  {% comment %} ADDED: desktop image positioning variables {% endcomment %}
+  #lab-{{ section_id }} {
+    --lab-image-width: {{ s.image_width | default: 100 }}%;
+    --lab-image-max-width: {{ s.image_max_width | default: 600 }}px;
+    --lab-image-offset-x: {{ s.desktop_offset_x | default: 0 }}px;
+    --lab-image-offset-y: {{ s.desktop_offset_y | default: 0 }}px;
+    --lab-image-z: {{ s.image_z_index | default: 1 }};
+  }
+
+  #lab-{{ section_id }} {
+    --lab-bg: {{ s.bg_color }};
+    --lab-heading: {{ s.heading_color }};
+    --lab-italic: {{ s.italic_color }};
+    --lab-body: {{ s.body_color }};
+    --lab-label: {{ s.label_color }};
+    --lab-value: {{ s.value_color }};
+    --lab-divider: {{ s.divider_color }};
+    --lab-button-border: {{ s.button_border_color }};
+    --lab-button-text: {{ s.button_text_color }};
+    --lab-gap: {{ s.column_gap }}px;
+    --lab-radius: {{ s.image_radius }}px;
+
+    background-color: var(--lab-bg);
+    padding-top: {{ s.padding_top }}px;
+    padding-bottom: {{ s.padding_bottom }}px;
+    width: 100%;
+    scroll-margin-top: var(--header-height, 96px);
+  }
+
+  #lab-{{ section_id }} .lab-section__inner {
+    max-width: {% if s.section_width == 'full' %}100%{% else %}1400px{% endif %};
+    margin: 0 auto;
+    padding: 0 {% if s.section_width == 'full' %}0{% else %}32px{% endif %};
+  }
+
+  #lab-{{ section_id }} .lab-section__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--lab-gap);
+    align-items: start;
+  }
+
+  /* ---------- Left: image ---------- */
+  #lab-{{ section_id }} .lab-section__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3.1;
+    object-fit: cover;
+    display: block;
+    border: 0;
+    border-radius: var(--lab-radius);
+  }
+
+  #lab-{{ section_id }} .lab-section__image--placeholder {
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  /* ---------- Right: content ---------- */
+  #lab-{{ section_id }} .lab-section__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #lab-{{ section_id }} .lab-section__eyebrow {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lab-label);
+    margin: 0 0 18px;
+  }
+
+  #lab-{{ section_id }} .lab-section__heading {
+    font-family: var(--font-heading-family, Georgia, 'Times New Roman', serif);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0 0 26px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #lab-{{ section_id }} .lab-section__heading-line1 {
+    font-size: 68px;
+    color: var(--lab-heading);
+  }
+
+  #lab-{{ section_id }} .lab-section__heading-line2 {
+    font-size: 68px;
+    font-style: italic;
+    color: var(--lab-italic);
+  }
+
+  #lab-{{ section_id }} .lab-section__body {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--lab-body);
+    max-width: 46ch;
+    margin-bottom: 36px;
+  }
+
+  #lab-{{ section_id }} .lab-section__body p {
+    margin: 0;
+  }
+
+  /* ---------- Results list ---------- */
+  #lab-{{ section_id }} .lab-results {
+    margin: 0 0 40px;
+    padding: 0;
+  }
+
+  #lab-{{ section_id }} .lab-results__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--lab-divider);
+  }
+
+  #lab-{{ section_id }} .lab-results__label {
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 16px;
+    color: var(--lab-label);
+    margin: 0;
+  }
+
+  #lab-{{ section_id }} .lab-results__value {
+    font-family: var(--font-mono-family, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace);
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    color: var(--lab-value);
+    margin: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* ---------- Button ---------- */
+  #lab-{{ section_id }} .lab-section__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    border: 1px solid var(--lab-button-border);
+    color: var(--lab-button-text);
+    border-radius: 999px;
+    padding: 18px 32px;
+    font-family: var(--font-body-family, Helvetica, Arial, sans-serif);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  #lab-{{ section_id }} .lab-section__button:hover {
+    background-color: var(--lab-button-border);
+    color: var(--lab-bg);
+  }
+
+  /* ---------- Scroll fade-up ---------- */
+  #lab-{{ section_id }} [data-lab-fade] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 600ms ease, transform 600ms ease;
+  }
+
+  #lab-{{ section_id }} [data-lab-fade].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #lab-{{ section_id }} [data-lab-fade] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* ---------- Mobile ---------- */
+  @media screen and (max-width: 989px) {
+    #lab-{{ section_id }} .lab-section__inner {
+      padding: 0 {% if s.section_width == 'full' %}0{% else %}20px{% endif %};
+    }
+
+    #lab-{{ section_id }} .lab-section__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    #lab-{{ section_id }} .lab-section__heading-line1,
+    #lab-{{ section_id }} .lab-section__heading-line2 {
+      font-size: 40px;
+    }
+
+    #lab-{{ section_id }} .lab-section__body {
+      max-width: none;
+      margin-bottom: 28px;
+    }
+
+    #lab-{{ section_id }} .lab-results__row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 16px 0;
+    }
+
+    #lab-{{ section_id }} .lab-results__value {
+      text-align: left;
+      white-space: normal;
+    }
+
+    #lab-{{ section_id }} .lab-section__button {
+      width: 100%;
+    }
+  }
+
+  {% comment %} ADDED: desktop-only image centering/positioning — does not affect mobile {% endcomment %}
+  @media screen and (min-width: 990px) {
+    #lab-{{ section_id }} .lab-section__inner {
+      overflow: hidden; /* prevents horizontal scroll from the offset image */
+    }
+
+    #lab-{{ section_id }} .lab-section__media {
+      width: var(--lab-image-width);
+      max-width: var(--lab-image-max-width);
+      margin-left: auto; /* pulls the image toward the center column edge */
+      position: relative;
+      z-index: var(--lab-image-z);
+      transform: translate(var(--lab-image-offset-x), var(--lab-image-offset-y));
+      transition: transform 300ms ease;
+    }
+  }
+{% endstyle %}
+
+<script>
+  (function () {
+    var root = document.getElementById('lab-{{ section_id }}');
+    if (!root) return;
+
+    var fadeEls = root.querySelectorAll('[data-lab-fade]');
+    if (!fadeEls.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      fadeEls.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+    );
+
+    fadeEls.forEach(function (el) { observer.observe(el); });
+  })();
+
+  // Smooth-scrolls to this section when a link on the SAME page points to
+  // #{{ anchor_id }}. If the header link lives on other pages/templates,
+  // native hash navigation + scroll-margin-top handles it, and this listener
+  // still smooths it out once the page has settled.
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.location.hash === '#{{ anchor_id }}') {
+      var target = document.getElementById('{{ anchor_id }}');
+      if (target) {
+        setTimeout(function () {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Lab Transparency",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Anchor link"
+    },
+    {
+      "type": "text",
+      "id": "custom_id",
+      "label": "Anchor ID",
+      "info": "Used for jump links, e.g. a header nav item linking to #lab-reports. Letters, numbers, hyphens only, no spaces.",
+      "default": "lab-reports"
+    },
+    {
+      "type": "header",
+      "content": "Text content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "LAB TRANSPARENCY"
+    },
+    {
+      "type": "text",
+      "id": "heading_line1",
+      "label": "Heading line 1 (regular)",
+      "default": "Open"
+    },
+    {
+      "type": "text",
+      "id": "heading_line2",
+      "label": "Heading line 2 (italic, accent)",
+      "default": "by design."
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body text",
+      "default": "<p>Every batch is tested by an independent ISO 17025 laboratory. Reports are public, downloadable, and tied to your batch number.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Desktop Image Positioning"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image width (%)",
+      "min": 40,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "image_max_width",
+      "label": "Image max width (px)",
+      "min": 300,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "desktop_offset_x",
+      "label": "Horizontal offset (px)",
+      "info": "Positive moves right toward center, negative moves left.",
+      "min": -150,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "desktop_offset_y",
+      "label": "Vertical offset (px)",
+      "min": -100,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_z_index",
+      "label": "Image layer (z-index)",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Report file"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View all reports"
+    },
+    {
+      "type": "url",
+      "id": "report_url",
+      "label": "Report file link",
+      "info": "Upload your report (PDF, etc.) in Shopify Admin under Settings > Files, then paste its link here. The button opens it in a new tab where customers can view it and download it from the browser's file viewer."
+    },
+    {
+      "type": "checkbox",
+      "id": "force_download",
+      "label": "Force download instead of opening in a new tab",
+      "info": "Only works reliably for files hosted on the same domain. For Shopify-hosted files this may be ignored by some browsers, which will open the file instead.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        { "value": "page", "label": "Page width (1400px)" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "page"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Gap between columns",
+      "min": 24,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F5F1E8"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "italic_color",
+      "label": "Italic accent",
+      "default": "#3D5A40"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body text",
+      "default": "#5A5A52"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Result label text",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "value_color",
+      "label": "Result value text",
+      "default": "#5A5A52"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider",
+      "default": "#D8D2C2"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button border / hover background",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#1A1A1A"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "lab_row",
+      "name": "Lab test row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Test name",
+          "default": "Heavy Metals"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Result value",
+          "default": "PASS — below detection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lab Transparency",
+      "blocks": [
+        {
+          "type": "lab_row",
+          "settings": { "label": "Heavy Metals", "value": "PASS — below detection" }
+        },
+        {
+          "type": "lab_row",
+          "settings": { "label": "Microbial Panel", "value": "PASS" }
+        },
+        {
+          "type": "lab_row",
+          "settings": { "label": "Fulvic Acid Content", "value": "78.2%" }
+        },
+        {
+          "type": "lab_row",
+          "settings": { "label": "Authenticity (FTIR)", "value": "Verified Himalayan" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

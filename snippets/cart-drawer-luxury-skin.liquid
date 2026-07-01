@@ -1,0 +1,103 @@
+{% stylesheet %}
+  #cart-drawer {
+    --theme-drawer-width: 420px;
+  }
+
+  #cart-drawer .theme-drawer__dialog {
+    background-color: #0A0A0A;
+    color: #F5F1E8;
+  }
+
+  #cart-drawer .theme-drawer__header,
+  #cart-drawer .cart-drawer__content,
+  #cart-drawer .cart-drawer__summary {
+    background-color: #0A0A0A;
+    border-color: #2A2620;
+  }
+
+  #cart-drawer .theme-drawer__title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    color: #F5F1E8;
+  }
+
+  #cart-drawer .theme-drawer__close-button {
+    color: #F5F1E8;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  #cart-drawer .theme-drawer__close-button:hover {
+    color: #C9A961;
+    transform: rotate(90deg);
+  }
+
+  #cart-drawer .theme-drawer__badge {
+    background: transparent;
+    color: #9A9690;
+    border: 1px solid #2A2620;
+  }
+
+  /* Line items */
+  #cart-drawer .cart-items__table-row {
+    border-color: #2A2620;
+  }
+  #cart-drawer .cart-items__media-image {
+    border-radius: 10px;
+  }
+  #cart-drawer .cart-items__title {
+    color: #F5F1E8;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  #cart-drawer .cart-items__variants,
+  #cart-drawer .cart-items__variant dd {
+    color: #9A9690;
+  }
+  #cart-drawer .cart-items__price {
+    color: #C9A961;
+    font-weight: 600;
+  }
+  #cart-drawer .cart-items__remove {
+    color: #9A9690;
+    transition: color 0.2s ease;
+  }
+  #cart-drawer .cart-items__remove:hover {
+    color: #C9A961;
+  }
+  #cart-drawer .cart-items__quantity-controls,
+  #cart-drawer .quantity-selector {
+    border-color: #2A2620;
+    color: #F5F1E8;
+  }
+
+  /* Buttons */
+  #cart-drawer .cart-items__empty-button,
+  #cart-drawer .cart__checkout-button {
+    background: #C9A961;
+    color: #0A0A0A;
+    border-radius: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  #cart-drawer .cart-items__empty-button:hover,
+  #cart-drawer .cart__checkout-button:hover {
+    box-shadow: 0 6px 20px rgba(201, 169, 97, 0.35);
+    transform: translateY(-1px);
+  }
+
+  /* Totals */
+  #cart-drawer .cart-totals__total-label,
+  #cart-drawer .cart-totals__original-label {
+    color: #F5F1E8;
+  }
+  #cart-drawer .cart-totals__total-value {
+    color: #C9A961;
+    font-weight: 600;
+  }
+  #cart-drawer .cart-totals__original-value,
+  #cart-drawer .cart-totals__tax-note,
+  #cart-drawer .cart-totals__tax-note a {
+    color: #9A9690;
+  }
+{% endstylesheet %}
